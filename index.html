@@ -859,6 +859,107 @@ html,body{font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;backg
 #osk button{background:var(--k-tile)!important;border:none!important;border-radius:11px!important;
   font-family:'Outfit',sans-serif!important;color:var(--k-ink)!important;min-height:54px!important;font-size:17px!important;}
 </style>
+<style id="glass-theme">
+/* ══════════ GLASSY CORAL THEME (inspired by "Glassy Dashboard V24") ══════════ */
+:root{
+  --g-coral1:#F4937A; --g-coral2:#E4664A; --g-coral3:#C94B33;
+  --g-glass:linear-gradient(140deg,rgba(255,255,255,0.62) 0%,rgba(255,255,255,0.34) 100%);
+  --g-border:rgba(255,255,255,0.6);
+  --g-shadow:0 18px 40px -18px rgba(120,45,25,0.35),0 2px 8px rgba(120,45,25,0.06),inset 0 1px 0 rgba(255,255,255,0.85);
+  --g-blur:blur(26px) saturate(170%);
+}
+html,body{background:#E9C2B0;}
+body::before{content:'';position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 46% at 8% 6%,rgba(255,226,208,0.95) 0%,transparent 70%),
+    radial-gradient(34% 40% at 92% 10%,rgba(240,140,108,0.75) 0%,transparent 70%),
+    radial-gradient(40% 50% at 70% 96%,rgba(176,96,72,0.65) 0%,transparent 70%),
+    radial-gradient(36% 44% at 14% 92%,rgba(232,160,120,0.7) 0%,transparent 70%),
+    radial-gradient(30% 36% at 50% 45%,rgba(255,236,222,0.55) 0%,transparent 70%),
+    linear-gradient(155deg,#F5E0D3 0%,#EBC0AC 45%,#D99A82 100%);
+  filter:blur(30px);animation:gDrift 40s ease-in-out infinite alternate;}
+@keyframes gDrift{from{transform:translate(0,0) scale(1);}to{transform:translate(-2%,1.5%) scale(1.05);}}
+@media (prefers-reduced-motion: reduce){body::before{animation:none;}}
+
+/* frosted glass surfaces */
+.topbar,.card,.main,.p2{
+  background:var(--g-glass)!important;
+  backdrop-filter:var(--g-blur)!important;-webkit-backdrop-filter:var(--g-blur)!important;
+  border:1px solid var(--g-border)!important;box-shadow:var(--g-shadow)!important;
+  border-radius:24px!important;}
+.card,.p2{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;}
+.card:hover,.p2.tap:hover{transform:translateY(-4px);
+  box-shadow:0 26px 48px -20px rgba(120,45,25,0.45),0 2px 8px rgba(120,45,25,0.06),inset 0 1px 0 rgba(255,255,255,0.9)!important;}
+.topbar,.card,.p2{--k-tile:rgba(255,255,255,0.5);--k-tile2:rgba(255,255,255,0.32);--k-line:rgba(120,60,40,0.10);}
+
+/* greeting in the top bar */
+.kgreet{display:flex;flex-direction:column;justify-content:center;min-width:0;flex-shrink:1;}
+.kgreet-t{font-size:19px;font-weight:600;letter-spacing:-0.4px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kgreet-s{font-size:11px;color:var(--k-mute);margin-top:2px;white-space:nowrap;}
+
+/* HERO: two-week calendar as a coral gradient glass card */
+.main{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,rgba(246,152,124,0.92) 0%,rgba(228,102,74,0.92) 55%,rgba(201,75,51,0.94) 100%)!important;
+  border:1px solid rgba(255,255,255,0.45)!important;
+  box-shadow:0 22px 50px -20px rgba(201,75,51,0.65),inset 0 1px 0 rgba(255,255,255,0.5)!important;}
+.main::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(60% 120% at 0% 0%,rgba(255,255,255,0.28),transparent 60%),
+             radial-gradient(40% 90% at 100% 100%,rgba(120,30,15,0.25),transparent 70%);}
+.main > *{position:relative;}
+.main #cal-strip-label{color:#fff;font-size:17px;}
+.main .cal-today-btn{background:rgba(255,255,255,0.22)!important;color:#fff!important;border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(8px);}
+.main .cal-today-btn.kdark{background:#fff!important;color:var(--g-coral3)!important;border-color:#fff;}
+.main .kday{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.22);color:#fff;transition:background .2s,transform .2s;}
+.main .kday:hover{background:rgba(255,255,255,0.26);transform:translateY(-2px);}
+.main .kday.we{background:rgba(120,30,15,0.12);}
+.main .kday-n{color:rgba(255,255,255,0.75);}
+.main .kday.today{background:#fff;color:var(--g-coral3);border-color:#fff;box-shadow:0 10px 24px -10px rgba(90,20,10,0.5);}
+.main .kday.today .kday-n{color:var(--g-coral2);}
+.main .kev{background:rgba(255,255,255,0.9);}
+.main .kev.more{background:transparent;color:rgba(255,255,255,0.85);}
+.main .kday.today .kev.more{color:var(--g-coral2);}
+.main .kday.today .kev.green{background:var(--k-sage);}
+.main .kday.today .kev.pink{background:var(--k-peach);}
+.main .kday.today .kev.blue{background:#DCE4F0;}
+
+/* coral glass accent for the lights card */
+.kc-lichter{color:#fff;
+  background:linear-gradient(140deg,rgba(244,147,122,0.9) 0%,rgba(222,96,70,0.9) 100%)!important;
+  border-color:rgba(255,255,255,0.45)!important;}
+.kc-lichter .kc-label{color:rgba(255,255,255,0.85);}
+.kc-lichter .kc-mini.clayx{background:#fff;color:var(--g-coral3);}
+.kc-lichter .ktile{background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.22);}
+.kc-lichter .ktile.on{color:var(--k-ink);}
+.kc-lichter .ktile-grip{background:rgba(255,255,255,0.4);}
+
+/* other cards */
+.kc-verkehr{--k-tile:rgba(255,255,255,0.5);}
+.kc-verkehr .kc-label,.kc-verkehr .kc-sub{color:var(--k-mute);}
+.kc-verkehr .kc-badge{background:rgba(255,255,255,0.7);}
+.kmap{border:1px solid rgba(255,255,255,0.6);}
+.kc-num{background:linear-gradient(135deg,var(--k-ink),#6B3A2A);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.kc-player{background:#2A1E18!important;}
+.kpill{background:var(--k-ink);box-shadow:0 6px 14px -6px rgba(34,30,25,0.5);}
+.kpill.clay{background:linear-gradient(135deg,var(--g-coral1),var(--g-coral3));box-shadow:0 6px 14px -6px rgba(201,75,51,0.7);}
+.kc-mini{background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.6);}
+.kc-mini.clayx{background:linear-gradient(135deg,var(--g-coral1),var(--g-coral3));color:#fff;border:none;}
+.bring-input{background:rgba(255,255,255,0.55)!important;border:1px solid rgba(255,255,255,0.6)!important;}
+.bring-add-btn{background:linear-gradient(135deg,var(--g-coral1),var(--g-coral3))!important;box-shadow:0 6px 14px -6px rgba(201,75,51,0.7);}
+.kper,.kpollen{background:rgba(255,255,255,0.5)!important;border:1px solid rgba(255,255,255,0.6);}
+.kav{background:linear-gradient(135deg,var(--g-coral1),var(--g-coral3));}
+.kav.out{background:#C9B5AA;}
+.topbar .vdivider{background:rgba(120,60,40,0.14);}
+.pgd{background:rgba(255,255,255,0.6);}
+.pgd.on{background:linear-gradient(90deg,var(--g-coral1),var(--g-coral3));}
+
+/* popups: frosted instead of flat white */
+.kmonth-card,.p2pop,.event-popup-card,.meal-popup-card,.weather-popup-card,.sbb-popup-card{
+  background:rgba(255,248,244,0.82)!important;backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);
+  border:1px solid rgba(255,255,255,0.7);box-shadow:0 30px 70px -20px rgba(90,30,15,0.45)!important;}
+#cal-month-popup,#p2-popup,#event-popup,#new-event-popup,#meal-popup,#meal-week-popup,#weather-popup,#sbb-popup{
+  background:rgba(90,40,25,0.28)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;}
+.new-event-submit,.meal-save-btn,.sbb-search-btn{background:linear-gradient(135deg,var(--g-coral1),var(--g-coral3))!important;}
+</style>
 
 </head>
 <body>
@@ -1038,6 +1139,8 @@ html,body{font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;backg
       <div class="clock-time" id="clock">00:00</div>
       <div class="clock-date" id="date-str">Laden...</div>
     </div>
+    <div class="vdivider"></div>
+    <div class="kgreet"><div class="kgreet-t" id="greet">Hallo</div><div class="kgreet-s" id="greet-sub">Schön, dass ihr da seid</div></div>
     <div class="vdivider"></div>
     <div class="weather-block" onclick="openWeatherPopup()">
       <span class="weather-icon" id="weather-icon">⛅</span>
@@ -1594,7 +1697,7 @@ function checkUpcomingEvents(){if(!('Notification'in window)||Notification.permi
 setInterval(checkUpcomingEvents,60000);
 
 // ── CLOCK ──
-function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];document.getElementById('date-str').textContent=`${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;}
+function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];document.getElementById('date-str').textContent=`${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;const g=document.getElementById('greet');if(g){const h=now.getHours();g.textContent=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<22?'Guten Abend':'Gute Nacht')+', Sérgio & Miriam';}}
 setInterval(updateClock,1000);updateClock();
 
 // ── WEATHER ──
