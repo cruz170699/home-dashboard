@@ -399,6 +399,138 @@ select.tr-input{width:100%;text-align:left;appearance:none;-webkit-appearance:no
 .key svg{width:1.3125rem;height:1.3125rem;}
 #summary-card .ring-row > svg{width:5.75rem;height:5.75rem;flex-shrink:0;}
 </style>
+<style id="glass-theme">
+/* ══════════ GLASSY CORAL THEME (phone) ══════════ */
+html.alfie-day{
+  --surface:rgba(255,255,255,0.56); --surface2:rgba(255,255,255,0.5); --surface3:rgba(255,255,255,0.72);
+  --border:rgba(110,50,30,0.1); --text2:rgba(43,28,22,0.62); --text3:rgba(43,28,22,0.42);
+  --g-edge:rgba(255,255,255,0.72); --g-hi:rgba(255,255,255,0.9);
+  --g-shadow:0 1.25rem 2.5rem -1.25rem rgba(80,28,12,0.5);
+  --g-solid:rgba(255,246,240,0.9);
+  --dock-bg:rgba(43,28,22,0.55); --dock-fg:rgba(255,255,255,0.55); --dock-on:#fff;
+  --g-back:radial-gradient(48% 34% at 18% 12%,rgba(255,218,190,0.95) 0%,transparent 70%),
+    radial-gradient(44% 30% at 88% 26%,rgba(244,150,115,0.85) 0%,transparent 70%),
+    radial-gradient(50% 32% at 30% 62%,rgba(250,176,140,0.75) 0%,transparent 70%),
+    radial-gradient(56% 34% at 92% 92%,rgba(110,52,32,0.9) 0%,transparent 72%),
+    radial-gradient(46% 30% at 4% 96%,rgba(150,70,45,0.85) 0%,transparent 72%),
+    linear-gradient(170deg,#E7A989 0%,#C77A5B 55%,#8A4A33 100%);
+  background:#B9694C;
+}
+html.alfie-night{
+  --surface:rgba(70,48,38,0.42); --surface2:rgba(255,255,255,0.07); --surface3:rgba(255,255,255,0.14);
+  --border:rgba(255,255,255,0.08);
+  --g-edge:rgba(255,255,255,0.14); --g-hi:rgba(255,255,255,0.16);
+  --g-shadow:0 1.25rem 2.5rem -1.25rem rgba(0,0,0,0.7);
+  --g-solid:rgba(36,26,21,0.92);
+  --dock-bg:rgba(30,22,18,0.6); --dock-fg:rgba(242,233,220,0.45); --dock-on:#F7A084;
+  --g-back:radial-gradient(46% 30% at 14% 10%,rgba(200,90,55,0.55) 0%,transparent 70%),
+    radial-gradient(44% 30% at 92% 34%,rgba(170,70,40,0.45) 0%,transparent 70%),
+    radial-gradient(56% 34% at 40% 96%,rgba(130,55,30,0.5) 0%,transparent 72%),
+    linear-gradient(170deg,#2A1A13 0%,#1B120E 60%,#120C09 100%);
+  background:#1B120E;
+}
+html{--g-c1:#F7A084;--g-c2:#E8694B;--g-c3:#C8462E;
+  --g-coral:linear-gradient(145deg,rgba(248,152,122,0.95) 0%,rgba(232,105,75,0.94) 55%,rgba(196,68,44,0.96) 100%);}
+body{background:transparent!important;}
+body::before{content:'';position:fixed;inset:-15%;z-index:-2;pointer-events:none;background:var(--g-back);
+  filter:blur(36px);animation:gDrift 46s ease-in-out infinite alternate;}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+@keyframes gDrift{from{transform:translate(0,0) scale(1);}to{transform:translate(-3%,2%) scale(1.06);}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none;}}
+
+/* screens sit on the backdrop */
+.screen,#app{background:transparent!important;}
+
+/* ── frosted glass surfaces ── */
+.hm-card,.day-card,.fav-card,.add-fav-card,.ml-tile,.summary-card,.tr-section,.card,.scale-sample,
+.usr-card,.lg-btn,.key,.icon-btn,.water-chip,.scalebtn,.modal-close,.pill-btn.pill-surface,.modal-tabs button{
+  background-color:var(--surface)!important;
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--g-edge);box-shadow:var(--g-shadow),inset 0 1px 0 var(--g-hi);}
+.hm-card,.day-card,.fav-card,.add-fav-card,.summary-card,.tr-section,.card,.scale-sample,.usr-card{border-radius:1.5rem;}
+.key,.icon-btn,.modal-close{box-shadow:inset 0 1px 0 var(--g-hi);}
+.hm-card,.day-card,.ml-tile,.usr-card,.key{transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+
+/* ── HOME ── */
+html.alfie-day .hm-date{color:rgba(255,255,255,0.82);}
+html.alfie-day .hm-hi{color:#fff;text-shadow:0 2px 16px rgba(70,20,8,0.3);}
+.hm-hi{font-size:1.875rem;font-weight:600;letter-spacing:-0.04rem;}
+.hm-today{position:relative;overflow:hidden;color:#fff;background:var(--g-coral)!important;border-radius:1.625rem;
+  border:1px solid rgba(255,255,255,0.45);padding:1.25rem 1.25rem 1.125rem;
+  box-shadow:0 1.5rem 3rem -1.25rem rgba(150,40,15,0.75),inset 0 1px 0 rgba(255,255,255,0.55);}
+.hm-today::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 120% at 0% 0%,rgba(255,255,255,0.3),transparent 60%);}
+.hm-today::after{content:'';position:absolute;right:-3.5rem;top:-4rem;width:10rem;height:10rem;border-radius:50%;
+  border:1.75rem solid rgba(255,255,255,0.09);pointer-events:none;}
+.hm-today > *{position:relative;z-index:1;}
+.hm-today .hm-lbl{color:rgba(255,255,255,0.8);}
+.hm-today .hm-line{color:#fff;}
+.hm-card{position:relative;}
+.hm-card svg{width:2.25rem;height:2.25rem;padding:0.5rem;border-radius:50%;background:rgba(232,105,75,0.14);color:var(--g-c3);}
+.hm-card.peach{background:var(--g-coral)!important;color:#fff;border-color:rgba(255,255,255,0.45);
+  box-shadow:0 1.25rem 2.5rem -1.25rem rgba(150,40,15,0.75),inset 0 1px 0 rgba(255,255,255,0.5);}
+.hm-card.peach svg{background:rgba(255,255,255,0.22);color:#fff;}
+.hm-card.sage,.hm-card.sand,.hm-card.plain{color:var(--text);}
+.hm-card.sage svg{background:rgba(59,81,41,0.14);color:#3B5129;}
+.hm-card.sand svg{background:rgba(240,179,63,0.2);color:#8A5A0E;}
+.hm-card.plain svg{background:var(--surface2);color:var(--text2);}
+.hm-card .hm-s{opacity:0.7;}
+html.alfie-night .hm-card.sage svg{color:#C4DBB2;background:rgba(127,163,107,0.18);}
+html.alfie-night .hm-card.sand svg{color:#F0C98A;background:rgba(233,162,59,0.18);}
+
+/* ── page headers on the backdrop ── */
+html.alfie-day .pg-title{color:#fff;text-shadow:0 2px 14px rgba(70,20,8,0.3);font-weight:600;}
+html.alfie-day .pg-sub{color:rgba(255,255,255,0.8);}
+html.alfie-day .page > .pg > .sec-lbl,html.alfie-day .room-label,html.alfie-day .section-hd{color:rgba(255,255,255,0.78);}
+html.alfie-day #week-strip .wk-d .wd{color:rgba(255,255,255,0.7);}
+html.alfie-day #week-strip .wk-d .wn{color:#fff;}
+html.alfie-day .tracker-date-row .date-pill{color:rgba(255,255,255,0.82);}
+html.alfie-day .save-indicator{color:rgba(255,255,255,0.7);}
+
+/* ── accents: coral instead of flat clay ── */
+.wk-d.today,.date-pill.active,.type-pill.sel,.scalebtn.on{background:var(--g-coral)!important;color:#fff!important;
+  box-shadow:0 0.75rem 1.5rem -0.75rem rgba(150,40,15,0.8);}
+.wk-d.today .wn,.wk-d.today .wd{color:#fff!important;}
+.pill-btn{border-radius:999px;}
+.pill-btn.pill-blue,.add-fav-submit,.bring-confirm,.ml-all{background:var(--g-coral)!important;color:#fff!important;
+  box-shadow:0 0.75rem 1.5rem -0.75rem rgba(150,40,15,0.8);}
+.pin-dot.filled{background:var(--g-c2);}
+.day-card.today{background:var(--g-coral)!important;color:#fff;border-color:rgba(255,255,255,0.45);
+  box-shadow:0 1.25rem 2.5rem -1.25rem rgba(150,40,15,0.75),inset 0 1px 0 rgba(255,255,255,0.5);}
+.day-card.today .day-name{color:#fff!important;}
+.day-card.today .day-date,.day-card.today .day-arrow{color:rgba(255,255,255,0.75);}
+.day-card.today .meal-row{background:rgba(255,255,255,0.2);}
+.day-card.today .meal-icon,.day-card.today .meal-empty{color:rgba(255,255,255,0.75);}
+.day-card.today .meal-text{color:#fff;}
+.fav-emoji-big{background:var(--g-coral);color:#fff;}
+
+/* ── lights ── */
+.ml-fill{background:linear-gradient(180deg,#FFE2A8,#F6C163);}
+.ml-tile.on{border-color:rgba(255,255,255,0.75);}
+
+/* ── dock: dark frosted pill ── */
+#dock{background:var(--dock-bg)!important;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,0.18);box-shadow:0 1.25rem 2.5rem -1rem rgba(40,15,5,0.6),inset 0 1px 0 rgba(255,255,255,0.15);}
+.tab-btn.active{background:rgba(255,255,255,0.14);}
+
+/* ── sheets and modals: frosted, nearly solid ── */
+#edit-modal,#food-modal{background:var(--g-solid)!important;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);}
+.bring-sheet{background:var(--g-solid)!important;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border-top:1px solid var(--g-edge);}
+#bring-modal,#ing-modal{background:rgba(50,20,10,0.4)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.toast{background:rgba(43,28,22,0.8)!important;color:#fff!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+
+/* offline / error message as a readable glass card */
+#lights-list > div[style*="--red"]{margin-top:1.375rem;border-radius:1.5rem;background:var(--surface);color:var(--text)!important;
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--g-edge);box-shadow:var(--g-shadow),inset 0 1px 0 var(--g-hi);padding:1.5rem!important;}
+#lights-list > div[style*="--red"] span{color:var(--text2)!important;}
+/* login / pin text on the backdrop */
+html.alfie-day .lg-word,html.alfie-day .pin-word{color:#fff;}
+html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-day .pin-switch{color:rgba(255,255,255,0.78);}
+</style>
+
 </head>
 <body>
 
@@ -2526,7 +2658,7 @@ function alfieApplyTheme(){
   const app = document.getElementById('app');
   if (app) app.style.background = '';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', res === 'day' ? '#EDE7DC' : '#191410');
+  if (meta) meta.setAttribute('content', res === 'day' ? '#E2A083' : '#2A1A13');
   document.querySelectorAll('[id^="mode-"]').forEach(el => el.classList.remove('on'));
   const sel = document.getElementById('mode-' + mode);
   if (sel) sel.classList.add('on');
