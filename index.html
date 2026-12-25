@@ -1095,7 +1095,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       </div>
       <select id="new-event-cal">
         <option value="sergio">Sérgio</option>
-        <option value="miriam">Miriam</option>
         <option value="familie">Familie</option>
       </select>
       <button class="new-event-submit" onclick="submitNewEvent()">Event hinzufügen</button>
@@ -1193,7 +1192,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       <div class="clock-date" id="date-str">Laden...</div>
     </div>
     <div class="vdivider"></div>
-    <div class="kgreet"><div class="kgreet-t" id="greet">Hallo</div><div class="kgreet-s" id="greet-sub">Schön, dass ihr da seid</div></div>
+    <div class="kgreet"><div class="kgreet-t" id="greet">Hallo</div><div class="kgreet-s" id="greet-sub">Schön, dass du da bist</div></div>
     <div class="vdivider"></div>
     <div class="weather-block" onclick="openWeatherPopup()">
       <span class="weather-icon" id="weather-icon">⛅</span>
@@ -1202,7 +1201,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <div class="kpollen" id="pollen-chip" title="Pollen — Dietlikon"></div>
     <div class="kpres">
       <div class="kper" id="pres-sergio"><div class="kav">S</div><div><div class="kpn">Sérgio</div><div class="kps">—</div></div></div>
-      <div class="kper" id="pres-miriam"><div class="kav out">M</div><div><div class="kpn">Miriam</div><div class="kps">—</div></div></div>
     </div>
     <div class="vdivider"></div>
     <button onclick="enterSleep()" style="background:var(--surface2);border:none;border-radius:var(--radius-sm);padding:6px 14px;cursor:pointer;color:var(--text2);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;flex-shrink:0;white-space:nowrap;">🌙 Sleep</button>
@@ -1388,7 +1386,6 @@ const CONFIG={
   SHEETS_API_KEY:'AIzaSyCjaHl6Sj0iTn9RFHl4JIP5ZsDzGV-wZKE',
   SHEETS_ID:'1cc79Ey2ovmerwijlfcaZc171KFYI6l-Id47lEAjEjoM',
   GCAL_ID_SERGIO:'04d7d5d35c95c6f60428e6c36f399786746de8a7cc8e64b0f3f04720f0dc31a1@group.calendar.google.com',
-  GCAL_ID_MIRIAM:'9dcc93e593f55f5a31b1f8d4ebfb108bcefe92a96794a9991357d477ee5c5805@group.calendar.google.com',
   GCAL_ID_FAMILIE:'homecruz.pavia@gmail.com',
 };
 
@@ -1750,7 +1747,7 @@ function checkUpcomingEvents(){if(!('Notification'in window)||Notification.permi
 setInterval(checkUpcomingEvents,60000);
 
 // ── CLOCK ──
-function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];document.getElementById('date-str').textContent=`${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;const g=document.getElementById('greet');if(g){const h=now.getHours();g.textContent=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<22?'Guten Abend':'Gute Nacht')+', Sérgio & Miriam';}}
+function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];document.getElementById('date-str').textContent=`${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;const g=document.getElementById('greet');if(g){const h=now.getHours();g.textContent=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<22?'Guten Abend':'Gute Nacht')+', Sérgio';}}
 setInterval(updateClock,1000);updateClock();
 
 // ── WEATHER ──
@@ -2220,7 +2217,6 @@ loadCars();setInterval(loadCars,10*60*1000);
 // ── PRESENCE ──
 const PRESENCE=[
   {el:'pres-sergio', name:'Sérgio', ids:['person.sergio','person.sergio_da_cruz','device_tracker.fold_7']},
-  {el:'pres-miriam', name:'Miriam', ids:['person.miriam','device_tracker.miriam']},
 ];
 async function loadPresence(){
   for(const p of PRESENCE){
@@ -2255,7 +2251,7 @@ loadPresence();setInterval(loadPresence,60000);
 let calDate=new Date(),calEvents=[],hiddenCals=new Set();
 const MONTH_NAMES=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function toggleCal(name,btn){if(hiddenCals.has(name)){hiddenCals.delete(name);btn.classList.add('active');}else{hiddenCals.add(name);btn.classList.remove('active');}renderCalendar();}
-async function loadCalendarEvents(){calEvents=[];const _mStart=new Date(calDate.getFullYear(),calDate.getMonth(),1);const _mEnd=new Date(calDate.getFullYear(),calDate.getMonth()+1,0,23,59,59);const _t=new Date();_t.setHours(0,0,0,0);const _sEnd=new Date(_t);_sEnd.setDate(_t.getDate()+15);_sEnd.setHours(23,59,59,0);const firstDay=new Date(Math.min(_mStart,_t)).toISOString();const lastDay=new Date(Math.max(_mEnd,_sEnd)).toISOString();const cals=[{id:CONFIG.GCAL_ID_SERGIO,color:'green',key:'sergio'},{id:CONFIG.GCAL_ID_MIRIAM,color:'pink',key:'miriam'},{id:CONFIG.GCAL_ID_FAMILIE,color:'blue',key:'familie'}];for(const cal of cals){try{const r=await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cal.id)}/events?timeMin=${firstDay}&timeMax=${lastDay}&singleEvents=true&orderBy=startTime&maxResults=50&fields=items(id,summary,start,end,reminders)`,{headers:{'Authorization':`Bearer ${oauthToken}`}});const d=await r.json();if(d.items)d.items.forEach(ev=>{const start=ev.start?.date||ev.start?.dateTime;if(!start)return;const dateStr=start.split('T')[0];const time=ev.start?.dateTime?new Date(ev.start.dateTime).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';const title=ev.summary||'(Kein Titel)';const reminders=ev.reminders?.overrides||(ev.reminders?.useDefault?[{method:'popup',minutes:30}]:[]);calEvents.push({date:dateStr,title:time?`${time} ${title}`:title,rawTitle:title,time,color:cal.color,calKey:cal.key,eventId:ev.id,calId:cal.id,reminders,startDateTime:ev.start?.dateTime||null});});}catch(e){}}renderCalendar();}
+async function loadCalendarEvents(){calEvents=[];const _mStart=new Date(calDate.getFullYear(),calDate.getMonth(),1);const _mEnd=new Date(calDate.getFullYear(),calDate.getMonth()+1,0,23,59,59);const _t=new Date();_t.setHours(0,0,0,0);const _sEnd=new Date(_t);_sEnd.setDate(_t.getDate()+15);_sEnd.setHours(23,59,59,0);const firstDay=new Date(Math.min(_mStart,_t)).toISOString();const lastDay=new Date(Math.max(_mEnd,_sEnd)).toISOString();const cals=[{id:CONFIG.GCAL_ID_SERGIO,color:'green',key:'sergio'},{id:CONFIG.GCAL_ID_FAMILIE,color:'blue',key:'familie'}];for(const cal of cals){try{const r=await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cal.id)}/events?timeMin=${firstDay}&timeMax=${lastDay}&singleEvents=true&orderBy=startTime&maxResults=50&fields=items(id,summary,start,end,reminders)`,{headers:{'Authorization':`Bearer ${oauthToken}`}});const d=await r.json();if(d.items)d.items.forEach(ev=>{const start=ev.start?.date||ev.start?.dateTime;if(!start)return;const dateStr=start.split('T')[0];const time=ev.start?.dateTime?new Date(ev.start.dateTime).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';const title=ev.summary||'(Kein Titel)';const reminders=ev.reminders?.overrides||(ev.reminders?.useDefault?[{method:'popup',minutes:30}]:[]);calEvents.push({date:dateStr,title:time?`${time} ${title}`:title,rawTitle:title,time,color:cal.color,calKey:cal.key,eventId:ev.id,calId:cal.id,reminders,startDateTime:ev.start?.dateTime||null});});}catch(e){}}renderCalendar();}
 function renderCalendar(){const year=calDate.getFullYear(),month=calDate.getMonth();document.getElementById('cal-month-label').textContent=`${MONTH_NAMES[month]} ${year}`;const firstDay=new Date(year,month,1).getDay();const startOffset=firstDay===0?6:firstDay-1;const daysInMonth=new Date(year,month+1,0).getDate();const daysInPrev=new Date(year,month,0).getDate();const today=new Date();const grid=document.getElementById('cal-grid');if(!grid){renderTwoWeeks();return;}grid.innerHTML='';const total=Math.ceil((startOffset+daysInMonth)/7)*7;for(let i=0;i<total;i++){let dayNum,cellDate,isOther=false;if(i<startOffset){dayNum=daysInPrev-startOffset+i+1;cellDate=new Date(year,month-1,dayNum);isOther=true;}else if(i>=startOffset+daysInMonth){dayNum=i-startOffset-daysInMonth+1;cellDate=new Date(year,month+1,dayNum);isOther=true;}else{dayNum=i-startOffset+1;cellDate=new Date(year,month,dayNum);}const isToday=cellDate.toDateString()===today.toDateString();const cell=document.createElement('div');cell.className='cal-cell'+(isOther?' other-month':'')+(isToday?' today':'');const numEl=document.createElement('div');numEl.className='cal-day-num';numEl.textContent=dayNum;cell.appendChild(numEl);const dateStr=`${cellDate.getFullYear()}-${String(cellDate.getMonth()+1).padStart(2,'0')}-${String(cellDate.getDate()).padStart(2,'0')}`;const evs=calEvents.filter(e=>e.date===dateStr&&!hiddenCals.has(e.calKey));if(evs.length){const evc=document.createElement('div');evc.className='cal-cell-events';evs.slice(0,3).forEach(ev=>{const el=document.createElement('div');el.className=`cal-ev ${ev.color}`;el.textContent=ev.title;el.style.cursor='pointer';el.onclick=(e)=>{e.stopPropagation();showEventDetail(ev);};evc.appendChild(el);});if(evs.length>3){const m=document.createElement('div');m.style.cssText='font-size:9px;color:var(--text3);padding:0 4px;cursor:pointer;';m.textContent=`+${evs.length-3} mehr`;m.onclick=(e)=>{e.stopPropagation();showDayEvents(dateStr,evs);};evc.appendChild(m);}cell.appendChild(evc);}cell.onclick=()=>openNewEvent(dateStr);grid.appendChild(cell);}renderTwoWeeks();}
 
 const KDAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -2302,7 +2298,7 @@ function closeMonthPopup(){document.getElementById('cal-month-popup').classList.
 
 function changeMonth(dir){calDate.setMonth(calDate.getMonth()+dir);loadCalendarEvents();}
 function goToday(){calDate=new Date();loadCalendarEvents();}
-function showEventDetail(ev){document.getElementById('event-popup-title').textContent=ev.rawTitle||ev.title;const calColors={green:'#34C759',pink:'#FF2D55',blue:'#007AFF'};const calNames={green:'Sérgio',pink:'Miriam',blue:'Familie'};document.getElementById('event-popup-body').innerHTML=`<div class="event-meta-row">${ev.date}</div>${ev.time?`<div class="event-meta-row">${ev.time}</div>`:''}<div class="event-meta-row"><span style="width:10px;height:10px;border-radius:50%;background:${calColors[ev.color]||'#007AFF'};display:inline-block;margin-right:4px;"></span>${calNames[ev.color]||'Kalender'}</div>${ev.eventId?`<div style="display:flex;gap:8px;margin-top:14px;"><button onclick="editEvent(${JSON.stringify(ev).replace(/"/g,'&quot;')})" style="flex:1;padding:10px;border-radius:10px;background:var(--surface2);border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Bearbeiten</button><button onclick="deleteEvent('${ev.calId}','${ev.eventId}')" style="flex:1;padding:10px;border-radius:10px;background:#fce7f3;border:none;font-size:13px;font-weight:600;cursor:pointer;color:#9d174d;font-family:'Inter',sans-serif;">Löschen</button></div>`:''}`;document.getElementById('event-popup').classList.add('open');}
+function showEventDetail(ev){document.getElementById('event-popup-title').textContent=ev.rawTitle||ev.title;const calColors={green:'#34C759',pink:'#FF2D55',blue:'#007AFF'};const calNames={green:'Sérgio',blue:'Familie'};document.getElementById('event-popup-body').innerHTML=`<div class="event-meta-row">${ev.date}</div>${ev.time?`<div class="event-meta-row">${ev.time}</div>`:''}<div class="event-meta-row"><span style="width:10px;height:10px;border-radius:50%;background:${calColors[ev.color]||'#007AFF'};display:inline-block;margin-right:4px;"></span>${calNames[ev.color]||'Kalender'}</div>${ev.eventId?`<div style="display:flex;gap:8px;margin-top:14px;"><button onclick="editEvent(${JSON.stringify(ev).replace(/"/g,'&quot;')})" style="flex:1;padding:10px;border-radius:10px;background:var(--surface2);border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Bearbeiten</button><button onclick="deleteEvent('${ev.calId}','${ev.eventId}')" style="flex:1;padding:10px;border-radius:10px;background:#fce7f3;border:none;font-size:13px;font-weight:600;cursor:pointer;color:#9d174d;font-family:'Inter',sans-serif;">Löschen</button></div>`:''}`;document.getElementById('event-popup').classList.add('open');}
 function showDayEvents(dateStr,evs){document.getElementById('event-popup-title').textContent=dateStr;document.getElementById('event-popup-body').innerHTML=evs.map(ev=>`<div class="event-meta-row" style="cursor:pointer;" onclick="showEventDetail(${JSON.stringify(ev).replace(/"/g,'&quot;')})"><span style="width:8px;height:8px;border-radius:50%;background:${ev.color==='green'?'#34C759':ev.color==='pink'?'#FF2D55':'#007AFF'};display:inline-block;flex-shrink:0;"></span>${ev.title}</div>`).join('');document.getElementById('event-popup').classList.add('open');}
 function closeEventPopup(){document.getElementById('event-popup').classList.remove('open');}
 async function deleteEvent(calId,eventId){if(!confirm('Event wirklich löschen?'))return;try{await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events/${eventId}`,{method:'DELETE',headers:{'Authorization':`Bearer ${oauthToken}`}});closeEventPopup();loadCalendarEvents();}catch(e){alert('Fehler!');}}
@@ -2375,7 +2371,7 @@ async function submitNewEvent(){
   const editId = document.getElementById('new-event-popup').dataset.editId;
   const editCalId = document.getElementById('new-event-popup').dataset.editCalId;
   if(!title||!date) return alert('Bitte Titel und Datum eingeben!');
-  const calIds={sergio:CONFIG.GCAL_ID_SERGIO,miriam:CONFIG.GCAL_ID_MIRIAM,familie:CONFIG.GCAL_ID_FAMILIE};
+  const calIds={sergio:CONFIG.GCAL_ID_SERGIO,familie:CONFIG.GCAL_ID_FAMILIE};
   const calId = editCalId||calIds[calKey];
   const event = {summary:title};
   if(time){

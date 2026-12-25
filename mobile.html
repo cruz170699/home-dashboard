@@ -566,12 +566,6 @@ html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-
         <div class="usr-foto" onclick="event.stopPropagation();document.getElementById('upload-sergio').click()">Foto</div>
         <input type="file" id="upload-sergio" accept="image/*" style="display:none" onchange="uploadPic('sergio',this)">
       </button>
-      <button class="usr-card" onclick="selectUser('miriam')">
-        <div class="usr-av b" id="pic-miriam">M</div>
-        <div class="usr-n">Miriam</div>
-        <div class="usr-foto" onclick="event.stopPropagation();document.getElementById('upload-miriam').click()">Foto</div>
-        <input type="file" id="upload-miriam" accept="image/*" style="display:none" onchange="uploadPic('miriam',this)">
-      </button>
     </div>
 
     <div id="pin-entry">
@@ -1227,7 +1221,7 @@ function updatePicUI(user, dataUrl) {
 }
 
 function loadProfilePics() {
-  ['sergio','miriam'].forEach(user => {
+  ['sergio'].forEach(user => {
     const saved = localStorage.getItem(`alfie_pic_${user}`);
     if (saved) {
       const picEl = document.getElementById(`pic-${user}`);
@@ -1235,7 +1229,12 @@ function loadProfilePics() {
     }
   });
 }
-const PINS = { sergio: '1799', miriam: '10800' };
+const PINS = { sergio: '1799' };
+// Miriam's account was removed: clear anything this device still keeps for her
+(function(){
+  if(localStorage.getItem('alfie_last_user')==='miriam') localStorage.removeItem('alfie_last_user');
+  Object.keys(localStorage).filter(k=>/_miriam$/.test(k)).forEach(k=>localStorage.removeItem(k));
+})();
 let currentUser = null;
 let pinEntry = '';
 
@@ -2043,7 +2042,7 @@ async function setBrightness(id,pct){
 }
 
 // ── TRACKER (strictly per user — no shared data) ──
-// Every user writes to their own sheet tab: Tracker_sergio / Tracker_miriam
+// Every user writes to their own sheet tab: Tracker_<user>
 function trackerTab(){
   return currentUser ? `Tracker_${currentUser}` : null;
 }
