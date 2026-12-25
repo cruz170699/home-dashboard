@@ -529,6 +529,93 @@ html.alfie-day .save-indicator{color:rgba(255,255,255,0.7);}
 /* login / pin text on the backdrop */
 html.alfie-day .lg-word,html.alfie-day .pin-word{color:#fff;}
 html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-day .pin-switch{color:rgba(255,255,255,0.78);}
+
+/* ══ SCHRANK (wardrobe) ══ */
+.hm-card.wide{grid-column:1/-1;display:flex;align-items:center;gap:0.875rem;padding:1rem;}
+.hm-card.wide .hm-n{margin-top:0;}
+.hm-card.wide svg{background:rgba(232,105,75,0.14);color:var(--g-c3);flex-shrink:0;}
+.hm-card.wide .hm-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:15rem;}
+#tab-wardrobe svg{width:1.625rem;height:1.625rem;}
+.tab-label{font-size:0.5625rem;}
+
+.wr-hero{position:relative;overflow:hidden;margin-top:1rem;padding:1.125rem 1.125rem 1rem;border-radius:1.625rem;color:#fff;
+  background:var(--g-coral);border:1px solid rgba(255,255,255,0.45);
+  box-shadow:0 1.5rem 3rem -1.25rem rgba(150,40,15,0.75),inset 0 1px 0 rgba(255,255,255,0.55);}
+.wr-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 120% at 0% 0%,rgba(255,255,255,0.28),transparent 60%);}
+.wr-hero > *{position:relative;}
+.wr-hero-top{display:flex;align-items:center;justify-content:space-between;}
+.wr-hero-lbl{font-size:0.6875rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,0.85);}
+.wr-hero-wx{font-size:1rem;font-weight:600;margin-top:0.375rem;}
+.wr-hero-row{display:flex;gap:0.625rem;margin-top:0.875rem;overflow-x:auto;scrollbar-width:none;padding-bottom:0.125rem;}
+.wr-hero-row::-webkit-scrollbar{display:none;}
+.wr-hero-it{display:flex;flex-direction:column;align-items:center;gap:0.375rem;width:4.25rem;flex-shrink:0;}
+.wr-hero-it span{font-size:0.6875rem;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wr-hero-empty{font-size:0.875rem;line-height:1.5;margin-top:0.625rem;color:rgba(255,255,255,0.92);}
+.wr-notes{font-size:0.75rem;margin-top:0.75rem;color:rgba(255,255,255,0.9);line-height:1.5;}
+.wr-hero-btns{display:flex;gap:0.5rem;margin-top:0.875rem;}
+.wr-hero-btn{flex:1;padding:0.6875rem;border-radius:999px;font-size:0.8125rem;font-weight:600;color:#fff;
+  background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);}
+.wr-hero-btn.solid{background:#fff;color:var(--g-c3);border-color:#fff;}
+.wr-hero > .wr-hero-btn{width:100%;margin-top:0.875rem;}
+.wr-tag{font-size:0.625rem;font-weight:700;letter-spacing:0.4px;padding:0.25rem 0.625rem;border-radius:999px;background:rgba(255,255,255,0.24);color:#fff;}
+.wr-th{width:4.25rem;height:4.25rem;border-radius:1rem;overflow:hidden;background:rgba(255,255,255,0.9);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.75rem;box-shadow:0 0.5rem 1rem -0.5rem rgba(90,20,10,0.5);}
+.wr-th img,.wr-ph img{width:100%;height:100%;object-fit:cover;display:block;}
+.wr-th.sm{width:3rem;height:3rem;border-radius:0.75rem;font-size:1.25rem;box-shadow:none;border:1px solid var(--g-edge);}
+
+.wr-chips{display:flex;gap:0.375rem;overflow-x:auto;scrollbar-width:none;margin-top:0.875rem;}
+.wr-chips::-webkit-scrollbar{display:none;}
+.wr-chips:empty{display:none;}
+.wr-chips.wrap{flex-wrap:wrap;overflow:visible;margin-top:0.5rem;}
+.wr-chip{flex-shrink:0;padding:0.4375rem 0.8125rem;border-radius:999px;font-size:0.75rem;font-weight:500;color:var(--text);
+  background:var(--surface);border:1px solid var(--g-edge);}
+.wr-chip.on{background:var(--g-coral);color:#fff;border-color:transparent;}
+.wr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.625rem;margin-top:0.875rem;}
+.wr-card,.wr-pick{text-align:left;padding:0.5rem 0.5rem 0.625rem;border-radius:1.125rem;background:var(--surface);
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--g-edge);box-shadow:var(--g-shadow),inset 0 1px 0 var(--g-hi);color:var(--text);min-width:0;}
+.wr-card:active,.wr-pick:active{transform:scale(0.97);}
+.wr-ph{aspect-ratio:1;border-radius:0.8125rem;overflow:hidden;background:rgba(255,255,255,0.75);
+  display:flex;align-items:center;justify-content:center;font-size:1.875rem;}
+html.alfie-night .wr-ph,html.alfie-night .wr-th.sm{background:rgba(255,255,255,0.08);}
+.wr-nm{font-size:0.75rem;font-weight:600;margin-top:0.4375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wr-meta{font-size:0.625rem;color:var(--text3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wr-add .wr-ph{color:var(--g-c2);font-size:1.5rem;border:1.5px dashed rgba(232,105,75,0.45);background:transparent;}
+.wr-pick{position:relative;}
+.wr-pick.on{border-color:var(--g-c2);box-shadow:0 0 0 2px var(--g-c2),var(--g-shadow);}
+.wr-pick.on::after{content:'✓';position:absolute;top:0.875rem;right:0.875rem;width:1.375rem;height:1.375rem;border-radius:50%;
+  background:var(--g-c2);color:#fff;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+.wr-day{display:block;width:100%;text-align:left;margin-top:0.625rem;padding:0.875rem 1rem;border-radius:1.375rem;color:var(--text);
+  background:var(--surface);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--g-edge);box-shadow:var(--g-shadow),inset 0 1px 0 var(--g-hi);}
+.wr-day:first-child{margin-top:0.875rem;}
+.wr-day-top{display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;}
+.wr-day-n{font-size:0.9375rem;font-weight:600;}
+.wr-day-n span{font-weight:400;color:var(--text3);font-size:0.75rem;margin-left:0.25rem;}
+.wr-day-wx{font-size:0.75rem;color:var(--text2);margin-top:2px;}
+.wr-day .wr-tag{background:var(--g-coral);}
+.wr-day .wr-tag.dim{background:var(--surface2);color:var(--text2);}
+.wr-day-row{display:flex;gap:0.375rem;margin-top:0.625rem;flex-wrap:wrap;}
+.wr-day-row.sugg{opacity:0.7;}
+.wr-day-empty{font-size:0.75rem;color:var(--text3);}
+
+.wr-modal{position:fixed;inset:0;z-index:500;background:rgba(50,20,10,0.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;}
+.wr-modal.open{display:flex;}
+.wr-photo{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;max-height:14rem;border-radius:1.25rem;
+  overflow:hidden;cursor:pointer;border:1.5px dashed rgba(232,105,75,0.5);background:var(--surface2);}
+.wr-photo.has{border:none;}
+.wr-photo img{width:100%;height:100%;object-fit:contain;background:#fff;}
+.wr-photo-ph{display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--g-c2);font-size:0.8125rem;font-weight:600;}
+.wr-photo-ph svg{width:2rem;height:2rem;}
+.wr-name{width:100%;margin-top:0.75rem;}
+.wr-lbl{font-size:0.6875rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-weight:600;margin-top:1rem;}
+#wr-warm{margin-top:0.5rem;}
+.wr-plan-wx{font-size:0.8125rem;color:var(--text2);}
+.wr-sugg-btn{margin-top:0.75rem;}
+#wr-plan-grid{max-height:46vh;overflow-y:auto;padding:0.25rem;}
+.wr-del{color:var(--red)!important;}
 </style>
 
 </head>
@@ -634,6 +721,11 @@ html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
         <div class="hm-n">Einstellungen</div>
         <div class="hm-s">Konto und Sync</div>
+      </div>
+      <div class="hm-card wide" onclick="enterApp('wardrobe')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5a2 2 0 1 1 3 1.7c-.6.4-1 .9-1 1.6V11"/><path d="M12 11l-8.6 6.2A1 1 0 0 0 4 19h16a1 1 0 0 0 .6-1.8z"/></svg>
+        <div><div class="hm-n">Schrank</div>
+        <div class="hm-s" id="hm-wr-sub">Outfit für heute</div></div>
       </div>
     </div>
   </div>
@@ -873,6 +965,27 @@ html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-
     </div>
 
     <!-- SETTINGS -->
+    <div class="page" id="page-wardrobe">
+      <div class="pg-head">
+        <div class="pg-row">
+          <div>
+            <div class="pg-title">Schrank</div>
+            <div class="pg-sub" id="wr-sub">Laden…</div>
+          </div>
+          <button class="icon-btn" onclick="wrOpenItem()" aria-label="Teil hinzufügen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <div class="pg">
+        <div class="wr-hero" id="wr-hero"><div class="wr-hero-lbl">Outfit heute</div><div class="wr-hero-empty">Laden…</div></div>
+        <div style="display:flex;gap:0.5rem;margin-top:1.125rem;">
+          <button id="wr-tab-items" class="pill-btn pill-blue" onclick="wrSetView('items')">Teile</button>
+          <button id="wr-tab-plan" class="pill-btn pill-surface" onclick="wrSetView('plan')">Woche planen</button>
+        </div>
+        <div id="wr-items-view"><div class="wr-chips" id="wr-chips"></div><div class="wr-grid" id="wr-grid"></div></div>
+        <div id="wr-plan-view" style="display:none;"></div>
+      </div>
+    </div>
+
     <div class="page" id="page-settings">
       <div class="pg-head">
         <div class="pg-title">Einstellungen</div>
@@ -983,6 +1096,10 @@ html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-7M22 20v-4"/></svg>
       <div class="tab-label">Tracker</div>
     </button>
+    <button class="tab-btn" id="tab-wardrobe" onclick="switchTab('wardrobe')" aria-label="Schrank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5a2 2 0 1 1 3 1.7c-.6.4-1 .9-1 1.6V11"/><path d="M12 11l-8.6 6.2A1 1 0 0 0 4 19h16a1 1 0 0 0 .6-1.8z"/></svg>
+      <div class="tab-label">Schrank</div>
+    </button>
     <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')" aria-label="Einstellungen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
       <div class="tab-label">Settings</div>
@@ -1032,6 +1149,34 @@ html.alfie-day .lg-sub,html.alfie-day .lg-full,html.alfie-day .pin-q,html.alfie-
   </div>
 </div>
 
+<div id="wr-item-modal" class="wr-modal" onclick="if(event.target===this)wrCloseItem()">
+  <div class="bring-sheet">
+    <div class="bring-handle"></div>
+    <div class="bring-title" id="wr-item-title">Neues Teil</div>
+    <label class="wr-photo" id="wr-photo" for="wr-file"></label>
+    <input type="file" id="wr-file" accept="image/*" capture="environment" style="display:none" onchange="wrPickPhoto(this)">
+    <input class="bring-add-input wr-name" id="wr-name" placeholder="Name, z.B. Blaue Jeans" maxlength="40">
+    <div class="wr-lbl">Art</div>
+    <div class="wr-chips wrap" id="wr-cats"></div>
+    <div class="wr-lbl">Wie warm?</div>
+    <div class="add-fav-types" id="wr-warm"></div>
+    <button class="bring-confirm" id="wr-save" onclick="wrSaveItem()">Speichern</button>
+    <button class="bring-cancel wr-del" id="wr-del" onclick="wrDeleteItem()">Teil löschen</button>
+    <button class="bring-cancel" onclick="wrCloseItem()">Abbrechen</button>
+  </div>
+</div>
+<div id="wr-plan-modal" class="wr-modal" onclick="if(event.target===this)wrClosePlan()">
+  <div class="bring-sheet">
+    <div class="bring-handle"></div>
+    <div class="bring-title" id="wr-plan-title" style="margin-bottom:0.25rem;">Tag</div>
+    <div class="wr-plan-wx" id="wr-plan-wx"></div>
+    <button class="pill-btn pill-surface wr-sugg-btn" onclick="wrPlanSuggest()">✨ Vorschlag zum Wetter</button>
+    <div class="wr-grid" id="wr-plan-grid"></div>
+    <button class="bring-confirm" onclick="wrSavePlan()">Outfit speichern</button>
+    <button class="bring-cancel wr-del" id="wr-plan-clear" onclick="wrClearPlan()">Plan löschen</button>
+    <button class="bring-cancel" onclick="wrClosePlan()">Abbrechen</button>
+  </div>
+</div>
 <div id="bring-modal" onclick="if(event.target===this)closeBring()">
   <div class="bring-sheet">
     <div class="bring-handle"></div>
@@ -1446,6 +1591,14 @@ function renderHomeToday(){
   const goalKcal = parseInt(JSON.parse(localStorage.getItem(goalsKey())||'{}').kcal) || 1800;
   if(kcal > 0) lines.push({c:'var(--amber)', t:`${kcal} / ${goalKcal} kcal`});
 
+  if(wrLoaded && wrItems.length){
+    const o = wrOutfitFor(wrIsoDate(now));
+    const names = wrSortIds(wrItems,o.ids).map(i=>i.name).slice(0,3).join(', ');
+    if(names) lines.push({c:'#fff', t:`Outfit: ${wrEsc(names)}`});
+  }
+  if(!wrLoaded && !wrTried && oauthToken){ wrTried=true; loadWardrobe().then(()=>{ if(wrLoaded) renderHomeToday(); }); }
+  renderHomeWardrobe();
+
   const onCount = Object.values(lightStates).filter(s => s && s.state === 'on').length;
   if(onCount > 0) lines.push({c:'var(--moss-soft)', t:`${onCount} Licht${onCount>1?'er':''} an`});
 
@@ -1475,6 +1628,7 @@ function switchTab(tab){
   if(tab==='lights')loadLights();
   if(tab==='tracker'){loadTracker();renderDateStrip();}
   if(tab==='settings')loadSettingsPage();
+  if(tab==='wardrobe'){ renderWardrobe(); loadWardrobe(); }
 }
 
 // ── MEAL TAB SWITCH ──
@@ -2824,6 +2978,348 @@ function updateNotifToggle(on){
 function showToast(msg){
   const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ── WARDROBE CORE (shared by the phone app and the wall dashboard) ──
+// Clothes live in the Google Sheet tab "Wardrobe" (row 1 = header):
+//   A id · B name · C category · D warmth 1-3 · E photo (small JPEG data URL) · F owner · G added
+// Planned outfits live in the tab "Outfits": A date (YYYY-MM-DD) · B item ids joined by "|" · C owner
+const WR_CATS = [
+  {k:'T-Shirt',slot:'top',ico:'👕'},{k:'Hemd',slot:'top',ico:'👔'},{k:'Pullover',slot:'top',ico:'🧶'},
+  {k:'Hoodie',slot:'top',ico:'🧥'},{k:'Top',slot:'top',ico:'🎽'},
+  {k:'Hose',slot:'bottom',ico:'👖'},{k:'Jeans',slot:'bottom',ico:'👖'},{k:'Shorts',slot:'bottom',ico:'🩳'},{k:'Rock',slot:'bottom',ico:'👗'},
+  {k:'Kleid',slot:'onepiece',ico:'👗'},
+  {k:'Jacke',slot:'outer',ico:'🧥'},{k:'Mantel',slot:'outer',ico:'🧥'},{k:'Blazer',slot:'outer',ico:'🥼'},
+  {k:'Sneaker',slot:'shoes',ico:'👟'},{k:'Schuhe',slot:'shoes',ico:'👞'},{k:'Stiefel',slot:'shoes',ico:'🥾'},
+  {k:'Mütze',slot:'acc',ico:'🧢'},{k:'Schal',slot:'acc',ico:'🧣'},{k:'Sonnenbrille',slot:'acc',ico:'🕶️'}
+];
+const WR_SLOT_ORDER = ['outer','top','onepiece','bottom','shoes','acc'];
+const WR_WARMTH = ['','Leicht','Mittel','Warm'];
+function wrCat(k){ return WR_CATS.find(c=>c.k===k) || {k:k||'Teil',slot:'acc',ico:'👚'}; }
+function wrEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function wrIsoDate(d){ const z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+
+function wrParseItems(rows){
+  // row = the item's row number in the sheet, so an edit can rewrite just that row
+  return (rows||[]).slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r && x.r[0] && x.r[1]).map(({r,row})=>({
+    id:String(r[0]), name:r[1], cat:r[2]||'', warmth:Math.min(3,Math.max(1,parseInt(r[3],10)||2)),
+    photo:String(r[4]||'').startsWith('data:image')?r[4]:'', owner:r[5]||'', added:r[6]||'', row
+  }));
+}
+function wrParseOutfits(rows){
+  const m={};
+  (rows||[]).slice(1).forEach(r=>{ if(r && r[0] && r[1]) m[r[0]]=String(r[1]).split('|').filter(Boolean); });
+  return m;
+}
+
+// Small deterministic random, so a day's suggestion stays the same until you re-roll it
+function wrRng(seed){ let h=2166136261; for(const ch of String(seed)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
+  return ()=>{ h+=0x6D2B79F5; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+
+// weather: {max, min, rain (0-100), code (WMO)}
+function wrNeeds(w){
+  const avg = (w.max + w.min) / 2;
+  const warmth = avg >= 18 ? 1 : avg >= 9 ? 2 : 3;
+  return {
+    warmth,
+    shorts: w.max >= 23,
+    outer: w.max < 18 || w.rain >= 50,
+    outerWarm: w.max < 7,
+    boots: w.max < 4 || (w.rain >= 60 && w.max < 12),
+    cold: w.max < 5,
+    sunny: (w.code === 0 || w.code === 1) && w.max >= 18,
+    rain: w.rain >= 50
+  };
+}
+
+function wrSuggest(items, w, seed){
+  if(!items.length || !w) return {ids:[], notes:[]};
+  const need = wrNeeds(w), rnd = wrRng(seed);
+  const by = slot => items.filter(i=>wrCat(i.cat).slot===slot);
+  const pick = (list, score) => {
+    if(!list.length) return null;
+    const scored = list.map(i=>({i, s:score(i) + rnd()*0.9})).sort((a,b)=>a.s-b.s);
+    return scored[0].i;
+  };
+  const warmthGap = i => Math.abs(i.warmth - need.warmth);
+  const ids = [], notes = [];
+  // a dress now and then on warm days, if there is one
+  const dresses = by('onepiece');
+  const useDress = dresses.length && w.max >= 16 && rnd() < 0.35;
+  if(useDress){ ids.push(pick(dresses, warmthGap).id); }
+  else{
+    const top = pick(by('top'), warmthGap); if(top) ids.push(top.id);
+    const bottoms = by('bottom').filter(i => need.shorts ? true : i.cat!=='Shorts');
+    const bottom = pick(bottoms, i => (need.shorts ? (i.cat==='Shorts'||i.cat==='Rock' ? 0 : 1) : 0) + warmthGap(i)*0.5);
+    if(bottom) ids.push(bottom.id);
+  }
+  if(need.outer){
+    const outer = pick(by('outer'), i => Math.abs(i.warmth - (need.outerWarm ? 3 : 2)) + (need.outerWarm && i.cat==='Blazer' ? 2 : 0));
+    if(outer) ids.push(outer.id);
+  }
+  const shoes = pick(by('shoes'), i => need.boots ? (i.cat==='Stiefel'?0:2) : (i.cat==='Stiefel' && w.max>15 ? 2 : 0));
+  if(shoes) ids.push(shoes.id);
+  by('acc').forEach(i=>{
+    if(need.cold && (i.cat==='Mütze'||i.cat==='Schal')) ids.push(i.id);
+    if(need.sunny && i.cat==='Sonnenbrille') ids.push(i.id);
+  });
+  // keep only one of each accessory type
+  const seen = new Set();
+  const out = ids.filter(id=>{ const it=items.find(x=>x.id===id); const k=it.cat; if(wrCat(k).slot!=='acc') return true; if(seen.has(k)) return false; seen.add(k); return true; });
+  if(need.rain) notes.push('☔ Regen möglich – Schirm mitnehmen');
+  if(need.cold) notes.push('🥶 Kalt – warm anziehen');
+  if(!by('top').length && !dresses.length) notes.push('Noch keine Oberteile im Schrank');
+  return {ids:out, notes};
+}
+
+function wrSortIds(items, ids){
+  return ids.map(id=>items.find(i=>i.id===id)).filter(Boolean)
+    .sort((a,b)=>WR_SLOT_ORDER.indexOf(wrCat(a.cat).slot)-WR_SLOT_ORDER.indexOf(wrCat(b.cat).slot));
+}
+function wrThumb(item, cls){
+  return item.photo
+    ? `<div class="${cls}"><img src="${item.photo}" alt=""></div>`
+    : `<div class="${cls} noimg">${wrCat(item.cat).ico}</div>`;
+}
+const WR_WX = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
+function wrWeatherDays(d){
+  if(!d || !d.daily) return [];
+  return d.daily.time.map((t,i)=>({date:t, max:d.daily.temperature_2m_max[i], min:d.daily.temperature_2m_min[i],
+    rain:d.daily.precipitation_probability_max ? (d.daily.precipitation_probability_max[i]||0) : 0, code:d.daily.weathercode[i]}));
+}
+
+// ── SCHRANK (wardrobe) ──
+const WR_SHEET='Wardrobe', WR_OUT='Outfits';
+let wrItems=[], wrOutfits={}, wrWx=[], wrSeed=0, wrView='items', wrFilter='Alle', wrLoaded=false, wrBusy=false;
+let wrTried=false, wrEditId=null, wrPhoto='', wrCatSel='T-Shirt', wrWarmSel=2, wrPlanDate=null, wrPlanSel=new Set();
+
+async function wrApi(path, opts={}){
+  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEETS_ID}${path}`,
+    {...opts, headers:{'Authorization':`Bearer ${oauthToken}`,'Content-Type':'application/json'}});
+  return r.json();
+}
+async function wrCreateTab(title, header){
+  await wrApi(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{addSheet:{properties:{title}}}]})});
+  await wrApi(`/values/${title}!A1?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:[header]})});
+}
+// a missing tab answers 400 "Unable to parse range"; anything else (expired login, offline) is a real error
+const wrMissing = d => d && d.error && d.error.code===400;
+
+async function loadWardrobe(){
+  if(wrBusy) return; wrBusy=true;
+  try{
+    const [a,b] = await Promise.all([wrApi(`/values/${WR_SHEET}!A:G`), wrApi(`/values/${WR_OUT}!A:C`)]);
+    if(a.error && !wrMissing(a)) throw new Error(a.error.message||'Sheets');
+    if(wrMissing(a)){ await wrCreateTab(WR_SHEET,['id','name','category','warmth','photo','owner','added']); wrItems=[]; }
+    else wrItems = wrParseItems(a.values);
+    if(wrMissing(b)){ await wrCreateTab(WR_OUT,['date','items','owner']); wrOutfits={}; }
+    else if(!b.error) wrOutfits = wrParseOutfits(b.values);
+    wrLoaded=true;
+  }catch(e){ showToast('Schrank konnte nicht laden'); }
+  wrBusy=false;
+  if(!wrWx.length) await wrLoadWeather();
+  renderWardrobe();
+}
+async function wrLoadWeather(){
+  try{
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.45&longitude=8.61&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe/Zurich&forecast_days=7');
+    wrWx = wrWeatherDays(await r.json());
+  }catch(e){ wrWx=[]; }
+}
+const wrDayWx = iso => wrWx.find(w=>w.date===iso);
+function wrOutfitFor(iso){
+  const planned = wrOutfits[iso];
+  if(planned && planned.length) return {ids:planned.filter(id=>wrItems.some(i=>i.id===id)), notes:[], planned:true};
+  const w = wrDayWx(iso);
+  return {...wrSuggest(wrItems, w, iso + (iso===wrIsoDate(new Date()) ? ':' + wrSeed : '')), planned:false};
+}
+const wrWxLine = w => w ? `${WR_WX[w.code]||'🌡️'} ${Math.round(w.max)}° / ${Math.round(w.min)}°${w.rain>=30?` · 💧 ${w.rain}%`:''}` : 'Wetter lädt…';
+
+function renderWardrobe(){
+  const sub = document.getElementById('wr-sub');
+  if(sub) sub.textContent = wrLoaded ? `${wrItems.length} ${wrItems.length===1?'Teil':'Teile'} im Schrank` : 'Laden…';
+  renderWrHero(); renderWrItems(); renderWrPlan(); renderHomeWardrobe();
+}
+
+function renderWrHero(){
+  const el = document.getElementById('wr-hero'); if(!el) return;
+  const iso = wrIsoDate(new Date()), w = wrDayWx(iso);
+  if(wrLoaded && !wrItems.length){
+    el.innerHTML = `<div class="wr-hero-lbl">Outfit heute</div><div class="wr-hero-empty">Dein Schrank ist noch leer.<br>Fotografiere deine Kleider – ALFIE stellt dir dann jeden Tag ein Outfit zum Wetter zusammen.</div>
+      <button class="wr-hero-btn solid" onclick="wrOpenItem()">Erstes Teil hinzufügen</button>`;
+    return;
+  }
+  const o = wrOutfitFor(iso), items = wrSortIds(wrItems, o.ids);
+  el.innerHTML = `<div class="wr-hero-top"><div class="wr-hero-lbl">Outfit heute</div><span class="wr-tag">${o.planned?'Geplant':'Vorschlag'}</span></div>
+    <div class="wr-hero-wx">${wrWxLine(w)}</div>
+    <div class="wr-hero-row">${items.map(i=>`<div class="wr-hero-it">${wrThumb(i,'wr-th')}<span>${wrEsc(i.name)}</span></div>`).join('') || '<div class="wr-hero-empty">Noch kein Outfit möglich</div>'}</div>
+    ${o.notes.length?`<div class="wr-notes">${o.notes.map(wrEsc).join('<br>')}</div>`:''}
+    <div class="wr-hero-btns">
+      ${o.planned ? `<button class="wr-hero-btn" onclick="wrOpenPlan('${iso}')">Ändern</button>`
+        : `<button class="wr-hero-btn" onclick="wrReroll()">Neu würfeln</button><button class="wr-hero-btn solid" onclick="wrTakeSuggestion('${iso}')">Übernehmen</button>`}
+    </div>`;
+}
+function wrReroll(){ wrSeed++; renderWrHero(); renderHomeWardrobe(); }
+async function wrTakeSuggestion(iso){
+  const o = wrOutfitFor(iso); if(!o.ids.length) return;
+  wrOutfits[iso] = o.ids; renderWardrobe(); await wrSaveOutfits(); showToast('Outfit gespeichert');
+}
+
+function wrSetView(v){
+  wrView=v;
+  document.getElementById('wr-tab-items').className = 'pill-btn ' + (v==='items'?'pill-blue':'pill-surface');
+  document.getElementById('wr-tab-plan').className = 'pill-btn ' + (v==='plan'?'pill-blue':'pill-surface');
+  document.getElementById('wr-items-view').style.display = v==='items'?'block':'none';
+  document.getElementById('wr-plan-view').style.display = v==='plan'?'block':'none';
+}
+
+function renderWrItems(){
+  const chips = document.getElementById('wr-chips'), grid = document.getElementById('wr-grid'); if(!grid) return;
+  const used = ['Alle', ...WR_CATS.map(c=>c.k).filter(k=>wrItems.some(i=>i.cat===k))];
+  if(!used.includes(wrFilter)) wrFilter='Alle';
+  chips.innerHTML = used.length>2 ? used.map(k=>`<button class="wr-chip${k===wrFilter?' on':''}" onclick="wrFilter='${k}';renderWrItems()">${k}</button>`).join('') : '';
+  const list = wrItems.filter(i=>wrFilter==='Alle'||i.cat===wrFilter);
+  grid.innerHTML = list.map(i=>`<button class="wr-card" onclick="wrOpenItem('${i.id}')">${wrThumb(i,'wr-ph')}
+      <div class="wr-nm">${wrEsc(i.name)}</div><div class="wr-meta">${wrEsc(i.cat)} · ${WR_WARMTH[i.warmth]}</div></button>`).join('')
+    + `<button class="wr-card wr-add" onclick="wrOpenItem()"><div class="wr-ph noimg">＋</div><div class="wr-nm">Teil hinzufügen</div><div class="wr-meta">Foto, Art, Wärme</div></button>`;
+}
+
+function renderWrPlan(){
+  const el = document.getElementById('wr-plan-view'); if(!el) return;
+  const names = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  let html='';
+  for(let k=0;k<7;k++){
+    const d = new Date(); d.setDate(d.getDate()+k);
+    const iso = wrIsoDate(d), o = wrOutfitFor(iso), items = wrSortIds(wrItems,o.ids);
+    html += `<button class="wr-day${k===0?' today':''}" onclick="wrOpenPlan('${iso}')">
+      <div class="wr-day-top"><div><div class="wr-day-n">${k===0?'Heute':k===1?'Morgen':names[d.getDay()]} <span>${d.getDate()}.${d.getMonth()+1}.</span></div>
+      <div class="wr-day-wx">${wrWxLine(wrDayWx(iso))}</div></div><span class="wr-tag${o.planned?'':' dim'}">${o.planned?'Geplant':'Vorschlag'}</span></div>
+      <div class="wr-day-row${o.planned?'':' sugg'}">${items.map(i=>wrThumb(i,'wr-th sm')).join('') || '<span class="wr-day-empty">Keine passenden Teile</span>'}</div></button>`;
+  }
+  el.innerHTML = html;
+}
+
+function renderHomeWardrobe(){
+  const el = document.getElementById('hm-wr-sub'); if(!el) return;
+  if(!wrLoaded){ el.textContent='Outfit für heute'; return; }
+  if(!wrItems.length){ el.textContent='Kleider hinzufügen'; return; }
+  const o = wrOutfitFor(wrIsoDate(new Date()));
+  el.textContent = (o.planned?'Heute: ':'Vorschlag: ') + (wrSortIds(wrItems,o.ids).map(i=>i.name).join(', ') || '—');
+}
+
+// ── add / edit a piece ──
+function wrOpenItem(id){
+  const it = id ? wrItems.find(i=>i.id===id) : null;
+  wrEditId = it ? it.id : null; wrPhoto = it ? it.photo : ''; wrCatSel = it ? it.cat : 'T-Shirt'; wrWarmSel = it ? it.warmth : 2;
+  document.getElementById('wr-item-title').textContent = it ? 'Teil bearbeiten' : 'Neues Teil';
+  document.getElementById('wr-name').value = it ? it.name : '';
+  document.getElementById('wr-del').style.display = it ? 'block' : 'none';
+  document.getElementById('wr-file').value = '';
+  wrRenderItemForm();
+  document.getElementById('wr-item-modal').classList.add('open');
+}
+function wrCloseItem(){ document.getElementById('wr-item-modal').classList.remove('open'); }
+function wrRenderItemForm(){
+  const box = document.getElementById('wr-photo');
+  box.innerHTML = wrPhoto ? `<img src="${wrPhoto}" alt="">` : `<div class="wr-photo-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Foto aufnehmen</span></div>`;
+  box.classList.toggle('has', !!wrPhoto);
+  document.getElementById('wr-cats').innerHTML = WR_CATS.map(c=>`<button class="wr-chip${c.k===wrCatSel?' on':''}" onclick="wrCatSel='${c.k}';wrRenderItemForm()">${c.ico} ${c.k}</button>`).join('');
+  document.getElementById('wr-warm').innerHTML = [1,2,3].map(n=>`<button class="type-pill${n===wrWarmSel?' sel':''}" onclick="wrWarmSel=${n};wrRenderItemForm()">${WR_WARMTH[n]}</button>`).join('');
+}
+function wrPickPhoto(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    // shrink so one photo fits in a single sheet cell (max 50,000 characters)
+    let size = 360, q = 0.7, out = '';
+    for(let n=0;n<8;n++){
+      const s = Math.min(1, size/Math.max(img.width,img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+      const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+      out = c.toDataURL('image/jpeg', q);
+      if(out.length < 45000) break;
+      size = Math.round(size*0.82); q = Math.max(0.45, q-0.05);
+    }
+    URL.revokeObjectURL(url);
+    if(out.length >= 49000){ showToast('Foto zu gross'); return; }
+    wrPhoto = out; wrRenderItemForm();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); showToast('Foto konnte nicht gelesen werden'); };
+  img.src = url;
+}
+async function wrSaveItem(){
+  const name = document.getElementById('wr-name').value.trim() || wrCatSel;
+  if(!wrLoaded){ showToast('Schrank lädt noch'); return; }
+  const btn = document.getElementById('wr-save'); btn.disabled = true; btn.textContent = 'Speichern…';
+  try{
+    if(wrEditId){
+      const it = wrItems.find(i=>i.id===wrEditId);
+      Object.assign(it,{name, cat:wrCatSel, warmth:wrWarmSel, photo:wrPhoto});
+      const d = await wrApi(`/values/${WR_SHEET}!A${it.row}:G${it.row}?valueInputOption=RAW`,{method:'PUT',
+        body:JSON.stringify({values:[[it.id,it.name,it.cat,it.warmth,it.photo,it.owner,it.added]]})});
+      if(d.error) throw new Error(d.error.message);
+    }else{
+      const it = {id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), name, cat:wrCatSel, warmth:wrWarmSel,
+        photo:wrPhoto, owner:currentUser||'', added:wrIsoDate(new Date())};
+      const d = await wrApi(`/values/${WR_SHEET}!A:G:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,{method:'POST',
+        body:JSON.stringify({values:[[it.id,it.name,it.cat,it.warmth,it.photo,it.owner,it.added]]})});
+      if(d.error) throw new Error(d.error.message);
+      const m = /![A-Z]+(\d+)/.exec(d.updates && d.updates.updatedRange || '');
+      it.row = m ? +m[1] : wrItems.reduce((x,i)=>Math.max(x,i.row),1)+1;
+      wrItems.push(it);
+    }
+    wrCloseItem(); renderWardrobe(); showToast('Gespeichert');
+  }catch(e){ showToast('Speichern fehlgeschlagen'); }
+  btn.disabled = false; btn.textContent = 'Speichern';
+}
+async function wrDeleteItem(){
+  if(!wrEditId || !confirm('Dieses Teil löschen?')) return;
+  const id = wrEditId;
+  wrItems = wrItems.filter(i=>i.id!==id);
+  Object.keys(wrOutfits).forEach(k=>{ wrOutfits[k]=wrOutfits[k].filter(x=>x!==id); if(!wrOutfits[k].length) delete wrOutfits[k]; });
+  wrCloseItem(); renderWardrobe();
+  try{
+    // rewrite the list so no gap row stays behind
+    await wrApi(`/values/${WR_SHEET}!A2:G:clear`,{method:'POST',body:'{}'});
+    if(wrItems.length) await wrApi(`/values/${WR_SHEET}!A2?valueInputOption=RAW`,{method:'PUT',
+      body:JSON.stringify({values:wrItems.map(i=>[i.id,i.name,i.cat,i.warmth,i.photo,i.owner,i.added])})});
+    wrItems.forEach((i,n)=>i.row=n+2);
+    await wrSaveOutfits(); showToast('Gelöscht');
+  }catch(e){ showToast('Löschen fehlgeschlagen'); }
+}
+
+// ── plan a day ──
+function wrOpenPlan(iso){
+  wrPlanDate = iso;
+  const cur = wrOutfits[iso]; wrPlanSel = new Set(cur && cur.length ? cur : wrOutfitFor(iso).ids);
+  const d = new Date(iso+'T12:00:00');
+  document.getElementById('wr-plan-title').textContent = d.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('wr-plan-wx').textContent = wrWxLine(wrDayWx(iso));
+  document.getElementById('wr-plan-clear').style.display = cur ? 'block' : 'none';
+  wrRenderPlanGrid();
+  document.getElementById('wr-plan-modal').classList.add('open');
+}
+function wrClosePlan(){ document.getElementById('wr-plan-modal').classList.remove('open'); }
+function wrRenderPlanGrid(){
+  const g = document.getElementById('wr-plan-grid');
+  const sorted = [...wrItems].sort((a,b)=>WR_SLOT_ORDER.indexOf(wrCat(a.cat).slot)-WR_SLOT_ORDER.indexOf(wrCat(b.cat).slot));
+  g.innerHTML = sorted.length ? sorted.map(i=>`<button class="wr-pick${wrPlanSel.has(i.id)?' on':''}" onclick="wrTogglePick('${i.id}')">${wrThumb(i,'wr-ph')}<div class="wr-nm">${wrEsc(i.name)}</div></button>`).join('')
+    : '<div class="wr-day-empty">Noch keine Teile im Schrank</div>';
+}
+function wrTogglePick(id){ wrPlanSel.has(id) ? wrPlanSel.delete(id) : wrPlanSel.add(id); wrRenderPlanGrid(); }
+function wrPlanSuggest(){ wrPlanSel = new Set(wrSuggest(wrItems, wrDayWx(wrPlanDate), wrPlanDate+':'+Date.now()).ids); wrRenderPlanGrid(); }
+async function wrSavePlan(){
+  if(wrPlanSel.size) wrOutfits[wrPlanDate] = [...wrPlanSel]; else delete wrOutfits[wrPlanDate];
+  wrClosePlan(); renderWardrobe(); await wrSaveOutfits(); showToast('Outfit gespeichert');
+}
+async function wrClearPlan(){ delete wrOutfits[wrPlanDate]; wrClosePlan(); renderWardrobe(); await wrSaveOutfits(); }
+async function wrSaveOutfits(){
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate()-60);
+  const rows = Object.keys(wrOutfits).filter(k=>k>=wrIsoDate(cutoff)).sort().map(k=>[k, wrOutfits[k].join('|'), currentUser||'']);
+  try{
+    await wrApi(`/values/${WR_OUT}!A2:C:clear`,{method:'POST',body:'{}'});
+    if(rows.length) await wrApi(`/values/${WR_OUT}!A2?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:rows})});
+  }catch(e){ showToast('Outfit nicht gespeichert'); }
 }
 </script>
 </body>
