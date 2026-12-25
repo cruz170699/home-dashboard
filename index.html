@@ -1012,6 +1012,38 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .kc-player .kc-label::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>");}
 .kc-lichter .kc-label::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5'/><path d='M9 18h6M10 22h4'/></svg>");}
 .kc-bring .kc-label::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D2553A' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/><path d='M3 6h18M16 10a4 4 0 0 1-8 0'/></svg>");}
+
+/* ── Outfit heute (page 2) ── */
+.p2grid{grid-template-columns:repeat(4,1fr)!important;}
+#card-outfit{grid-column:4;grid-row:1 / span 2;background:var(--g-coral)!important;color:#fff;border-color:rgba(255,255,255,0.45)!important;
+  box-shadow:0 26px 50px -24px rgba(150,40,15,0.8),inset 0 1px 0 rgba(255,255,255,0.55)!important;}
+#card-outfit .p2l{color:rgba(255,255,255,0.9);}
+#card-outfit.p2.tap::after{color:#fff;}
+#outfit-wx{margin-left:auto;font-size:12px;font-weight:600;background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.35);padding:4px 10px;border-radius:999px;margin-right:8px;}
+#outfit-body{display:flex;flex-direction:column;flex:1;min-height:0;}
+#card-outfit .p2empty,#card-outfit .p2sub{color:rgba(255,255,255,0.85);}
+.otf-ico{font-size:34px;}
+.otf-tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:4px 10px;border-radius:999px;background:#fff;color:var(--g-c3);}
+.otf-tag.sugg{background:rgba(255,255,255,0.22);color:#fff;}
+.otf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;flex:1;min-height:0;align-content:start;}
+.otf-grid.many{grid-template-columns:1fr 1fr 1fr;gap:8px;}
+#outfit-body{overflow:hidden;}
+.otf-it{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.otf-it span{font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.otf-th{aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;
+  font-size:30px;box-shadow:0 10px 20px -10px rgba(90,20,10,0.55);}
+.otf-th img{width:100%;height:100%;object-fit:cover;display:block;}
+.otf-th.sm{width:58px;height:58px;font-size:22px;box-shadow:none;border:1px solid rgba(90,40,25,0.1);}
+.otf-note{font-size:11.5px;margin-top:8px;color:rgba(255,255,255,0.92);line-height:1.45;}
+.otf-day{padding:12px 0;border-bottom:1px solid var(--k-line);}
+.otf-day:last-child{border-bottom:none;}
+.otf-day-h{display:flex;align-items:baseline;gap:10px;font-size:14px;}
+.otf-day-h span{color:var(--k-mute);font-size:12.5px;}
+.otf-day-h em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;color:var(--g-c2);}
+.otf-day-row{display:flex;gap:10px;margin-top:9px;flex-wrap:wrap;}
+.otf-day-row.sugg{opacity:.7;}
+.otf-mini{display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;}
+.otf-mini span{font-size:10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--k-mute);}
 </style>
 
 </head>
@@ -1095,7 +1127,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       </div>
       <select id="new-event-cal">
         <option value="sergio">Sérgio</option>
-        <option value="miriam">Miriam</option>
         <option value="familie">Familie</option>
       </select>
       <button class="new-event-submit" onclick="submitNewEvent()">Event hinzufügen</button>
@@ -1193,7 +1224,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       <div class="clock-date" id="date-str">Laden...</div>
     </div>
     <div class="vdivider"></div>
-    <div class="kgreet"><div class="kgreet-t" id="greet">Hallo</div><div class="kgreet-s" id="greet-sub">Schön, dass ihr da seid</div></div>
+    <div class="kgreet"><div class="kgreet-t" id="greet">Hallo</div><div class="kgreet-s" id="greet-sub">Schön, dass du da bist</div></div>
     <div class="vdivider"></div>
     <div class="weather-block" onclick="openWeatherPopup()">
       <span class="weather-icon" id="weather-icon">⛅</span>
@@ -1202,7 +1233,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <div class="kpollen" id="pollen-chip" title="Pollen — Dietlikon"></div>
     <div class="kpres">
       <div class="kper" id="pres-sergio"><div class="kav">S</div><div><div class="kpn">Sérgio</div><div class="kps">—</div></div></div>
-      <div class="kper" id="pres-miriam"><div class="kav out">M</div><div><div class="kpn">Miriam</div><div class="kps">—</div></div></div>
     </div>
     <div class="vdivider"></div>
     <button onclick="enterSleep()" style="background:var(--surface2);border:none;border-radius:var(--radius-sm);padding:6px 14px;cursor:pointer;color:var(--text2);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;flex-shrink:0;white-space:nowrap;">🌙 Sleep</button>
@@ -1312,6 +1342,11 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opa
         <div id="abfall-body"></div>
       </div>
 
+      <div class="p2 tap" id="card-outfit" onclick="openOutfitPopup()">
+        <div class="p2h"><span class="p2l">Outfit heute</span><span id="outfit-wx"></span></div>
+        <div id="outfit-body"><div class="p2empty">Laden …</div></div>
+      </div>
+
       <div class="p2 tap sport" id="card-fussball" onclick="openP2('fussball')">
         <div class="p2h"><span class="p2b" style="background:#0B7A3B;">SCP</span><span class="p2l">Fussball</span></div>
         <div id="fb-body"><div class="p2empty">Laden …</div></div>
@@ -1388,7 +1423,6 @@ const CONFIG={
   SHEETS_API_KEY:'AIzaSyCjaHl6Sj0iTn9RFHl4JIP5ZsDzGV-wZKE',
   SHEETS_ID:'1cc79Ey2ovmerwijlfcaZc171KFYI6l-Id47lEAjEjoM',
   GCAL_ID_SERGIO:'04d7d5d35c95c6f60428e6c36f399786746de8a7cc8e64b0f3f04720f0dc31a1@group.calendar.google.com',
-  GCAL_ID_MIRIAM:'9dcc93e593f55f5a31b1f8d4ebfb108bcefe92a96794a9991357d477ee5c5805@group.calendar.google.com',
   GCAL_ID_FAMILIE:'homecruz.pavia@gmail.com',
 };
 
@@ -1750,7 +1784,7 @@ function checkUpcomingEvents(){if(!('Notification'in window)||Notification.permi
 setInterval(checkUpcomingEvents,60000);
 
 // ── CLOCK ──
-function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];document.getElementById('date-str').textContent=`${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;const g=document.getElementById('greet');if(g){const h=now.getHours();g.textContent=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<22?'Guten Abend':'Gute Nacht')+', Sérgio & Miriam';}}
+function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];const months=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];document.getElementById('date-str').textContent=`${days[now.getDay()]}, ${now.getDate()}. ${months[now.getMonth()]} ${now.getFullYear()}`;const g=document.getElementById('greet');if(g){const h=now.getHours();g.textContent=(h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<22?'Guten Abend':'Gute Nacht')+', Sérgio';}}
 setInterval(updateClock,1000);updateClock();
 
 // ── WEATHER ──
@@ -2220,7 +2254,6 @@ loadCars();setInterval(loadCars,10*60*1000);
 // ── PRESENCE ──
 const PRESENCE=[
   {el:'pres-sergio', name:'Sérgio', ids:['person.sergio','person.sergio_da_cruz','device_tracker.fold_7']},
-  {el:'pres-miriam', name:'Miriam', ids:['person.miriam','device_tracker.miriam']},
 ];
 async function loadPresence(){
   for(const p of PRESENCE){
@@ -2255,7 +2288,7 @@ loadPresence();setInterval(loadPresence,60000);
 let calDate=new Date(),calEvents=[],hiddenCals=new Set();
 const MONTH_NAMES=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function toggleCal(name,btn){if(hiddenCals.has(name)){hiddenCals.delete(name);btn.classList.add('active');}else{hiddenCals.add(name);btn.classList.remove('active');}renderCalendar();}
-async function loadCalendarEvents(){calEvents=[];const _mStart=new Date(calDate.getFullYear(),calDate.getMonth(),1);const _mEnd=new Date(calDate.getFullYear(),calDate.getMonth()+1,0,23,59,59);const _t=new Date();_t.setHours(0,0,0,0);const _sEnd=new Date(_t);_sEnd.setDate(_t.getDate()+15);_sEnd.setHours(23,59,59,0);const firstDay=new Date(Math.min(_mStart,_t)).toISOString();const lastDay=new Date(Math.max(_mEnd,_sEnd)).toISOString();const cals=[{id:CONFIG.GCAL_ID_SERGIO,color:'green',key:'sergio'},{id:CONFIG.GCAL_ID_MIRIAM,color:'pink',key:'miriam'},{id:CONFIG.GCAL_ID_FAMILIE,color:'blue',key:'familie'}];for(const cal of cals){try{const r=await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cal.id)}/events?timeMin=${firstDay}&timeMax=${lastDay}&singleEvents=true&orderBy=startTime&maxResults=50&fields=items(id,summary,start,end,reminders)`,{headers:{'Authorization':`Bearer ${oauthToken}`}});const d=await r.json();if(d.items)d.items.forEach(ev=>{const start=ev.start?.date||ev.start?.dateTime;if(!start)return;const dateStr=start.split('T')[0];const time=ev.start?.dateTime?new Date(ev.start.dateTime).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';const title=ev.summary||'(Kein Titel)';const reminders=ev.reminders?.overrides||(ev.reminders?.useDefault?[{method:'popup',minutes:30}]:[]);calEvents.push({date:dateStr,title:time?`${time} ${title}`:title,rawTitle:title,time,color:cal.color,calKey:cal.key,eventId:ev.id,calId:cal.id,reminders,startDateTime:ev.start?.dateTime||null});});}catch(e){}}renderCalendar();}
+async function loadCalendarEvents(){calEvents=[];const _mStart=new Date(calDate.getFullYear(),calDate.getMonth(),1);const _mEnd=new Date(calDate.getFullYear(),calDate.getMonth()+1,0,23,59,59);const _t=new Date();_t.setHours(0,0,0,0);const _sEnd=new Date(_t);_sEnd.setDate(_t.getDate()+15);_sEnd.setHours(23,59,59,0);const firstDay=new Date(Math.min(_mStart,_t)).toISOString();const lastDay=new Date(Math.max(_mEnd,_sEnd)).toISOString();const cals=[{id:CONFIG.GCAL_ID_SERGIO,color:'green',key:'sergio'},{id:CONFIG.GCAL_ID_FAMILIE,color:'blue',key:'familie'}];for(const cal of cals){try{const r=await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cal.id)}/events?timeMin=${firstDay}&timeMax=${lastDay}&singleEvents=true&orderBy=startTime&maxResults=50&fields=items(id,summary,start,end,reminders)`,{headers:{'Authorization':`Bearer ${oauthToken}`}});const d=await r.json();if(d.items)d.items.forEach(ev=>{const start=ev.start?.date||ev.start?.dateTime;if(!start)return;const dateStr=start.split('T')[0];const time=ev.start?.dateTime?new Date(ev.start.dateTime).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}):'';const title=ev.summary||'(Kein Titel)';const reminders=ev.reminders?.overrides||(ev.reminders?.useDefault?[{method:'popup',minutes:30}]:[]);calEvents.push({date:dateStr,title:time?`${time} ${title}`:title,rawTitle:title,time,color:cal.color,calKey:cal.key,eventId:ev.id,calId:cal.id,reminders,startDateTime:ev.start?.dateTime||null});});}catch(e){}}renderCalendar();}
 function renderCalendar(){const year=calDate.getFullYear(),month=calDate.getMonth();document.getElementById('cal-month-label').textContent=`${MONTH_NAMES[month]} ${year}`;const firstDay=new Date(year,month,1).getDay();const startOffset=firstDay===0?6:firstDay-1;const daysInMonth=new Date(year,month+1,0).getDate();const daysInPrev=new Date(year,month,0).getDate();const today=new Date();const grid=document.getElementById('cal-grid');if(!grid){renderTwoWeeks();return;}grid.innerHTML='';const total=Math.ceil((startOffset+daysInMonth)/7)*7;for(let i=0;i<total;i++){let dayNum,cellDate,isOther=false;if(i<startOffset){dayNum=daysInPrev-startOffset+i+1;cellDate=new Date(year,month-1,dayNum);isOther=true;}else if(i>=startOffset+daysInMonth){dayNum=i-startOffset-daysInMonth+1;cellDate=new Date(year,month+1,dayNum);isOther=true;}else{dayNum=i-startOffset+1;cellDate=new Date(year,month,dayNum);}const isToday=cellDate.toDateString()===today.toDateString();const cell=document.createElement('div');cell.className='cal-cell'+(isOther?' other-month':'')+(isToday?' today':'');const numEl=document.createElement('div');numEl.className='cal-day-num';numEl.textContent=dayNum;cell.appendChild(numEl);const dateStr=`${cellDate.getFullYear()}-${String(cellDate.getMonth()+1).padStart(2,'0')}-${String(cellDate.getDate()).padStart(2,'0')}`;const evs=calEvents.filter(e=>e.date===dateStr&&!hiddenCals.has(e.calKey));if(evs.length){const evc=document.createElement('div');evc.className='cal-cell-events';evs.slice(0,3).forEach(ev=>{const el=document.createElement('div');el.className=`cal-ev ${ev.color}`;el.textContent=ev.title;el.style.cursor='pointer';el.onclick=(e)=>{e.stopPropagation();showEventDetail(ev);};evc.appendChild(el);});if(evs.length>3){const m=document.createElement('div');m.style.cssText='font-size:9px;color:var(--text3);padding:0 4px;cursor:pointer;';m.textContent=`+${evs.length-3} mehr`;m.onclick=(e)=>{e.stopPropagation();showDayEvents(dateStr,evs);};evc.appendChild(m);}cell.appendChild(evc);}cell.onclick=()=>openNewEvent(dateStr);grid.appendChild(cell);}renderTwoWeeks();}
 
 const KDAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -2302,7 +2335,7 @@ function closeMonthPopup(){document.getElementById('cal-month-popup').classList.
 
 function changeMonth(dir){calDate.setMonth(calDate.getMonth()+dir);loadCalendarEvents();}
 function goToday(){calDate=new Date();loadCalendarEvents();}
-function showEventDetail(ev){document.getElementById('event-popup-title').textContent=ev.rawTitle||ev.title;const calColors={green:'#34C759',pink:'#FF2D55',blue:'#007AFF'};const calNames={green:'Sérgio',pink:'Miriam',blue:'Familie'};document.getElementById('event-popup-body').innerHTML=`<div class="event-meta-row">${ev.date}</div>${ev.time?`<div class="event-meta-row">${ev.time}</div>`:''}<div class="event-meta-row"><span style="width:10px;height:10px;border-radius:50%;background:${calColors[ev.color]||'#007AFF'};display:inline-block;margin-right:4px;"></span>${calNames[ev.color]||'Kalender'}</div>${ev.eventId?`<div style="display:flex;gap:8px;margin-top:14px;"><button onclick="editEvent(${JSON.stringify(ev).replace(/"/g,'&quot;')})" style="flex:1;padding:10px;border-radius:10px;background:var(--surface2);border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Bearbeiten</button><button onclick="deleteEvent('${ev.calId}','${ev.eventId}')" style="flex:1;padding:10px;border-radius:10px;background:#fce7f3;border:none;font-size:13px;font-weight:600;cursor:pointer;color:#9d174d;font-family:'Inter',sans-serif;">Löschen</button></div>`:''}`;document.getElementById('event-popup').classList.add('open');}
+function showEventDetail(ev){document.getElementById('event-popup-title').textContent=ev.rawTitle||ev.title;const calColors={green:'#34C759',pink:'#FF2D55',blue:'#007AFF'};const calNames={green:'Sérgio',blue:'Familie'};document.getElementById('event-popup-body').innerHTML=`<div class="event-meta-row">${ev.date}</div>${ev.time?`<div class="event-meta-row">${ev.time}</div>`:''}<div class="event-meta-row"><span style="width:10px;height:10px;border-radius:50%;background:${calColors[ev.color]||'#007AFF'};display:inline-block;margin-right:4px;"></span>${calNames[ev.color]||'Kalender'}</div>${ev.eventId?`<div style="display:flex;gap:8px;margin-top:14px;"><button onclick="editEvent(${JSON.stringify(ev).replace(/"/g,'&quot;')})" style="flex:1;padding:10px;border-radius:10px;background:var(--surface2);border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Bearbeiten</button><button onclick="deleteEvent('${ev.calId}','${ev.eventId}')" style="flex:1;padding:10px;border-radius:10px;background:#fce7f3;border:none;font-size:13px;font-weight:600;cursor:pointer;color:#9d174d;font-family:'Inter',sans-serif;">Löschen</button></div>`:''}`;document.getElementById('event-popup').classList.add('open');}
 function showDayEvents(dateStr,evs){document.getElementById('event-popup-title').textContent=dateStr;document.getElementById('event-popup-body').innerHTML=evs.map(ev=>`<div class="event-meta-row" style="cursor:pointer;" onclick="showEventDetail(${JSON.stringify(ev).replace(/"/g,'&quot;')})"><span style="width:8px;height:8px;border-radius:50%;background:${ev.color==='green'?'#34C759':ev.color==='pink'?'#FF2D55':'#007AFF'};display:inline-block;flex-shrink:0;"></span>${ev.title}</div>`).join('');document.getElementById('event-popup').classList.add('open');}
 function closeEventPopup(){document.getElementById('event-popup').classList.remove('open');}
 async function deleteEvent(calId,eventId){if(!confirm('Event wirklich löschen?'))return;try{await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events/${eventId}`,{method:'DELETE',headers:{'Authorization':`Bearer ${oauthToken}`}});closeEventPopup();loadCalendarEvents();}catch(e){alert('Fehler!');}}
@@ -2375,7 +2408,7 @@ async function submitNewEvent(){
   const editId = document.getElementById('new-event-popup').dataset.editId;
   const editCalId = document.getElementById('new-event-popup').dataset.editCalId;
   if(!title||!date) return alert('Bitte Titel und Datum eingeben!');
-  const calIds={sergio:CONFIG.GCAL_ID_SERGIO,miriam:CONFIG.GCAL_ID_MIRIAM,familie:CONFIG.GCAL_ID_FAMILIE};
+  const calIds={sergio:CONFIG.GCAL_ID_SERGIO,familie:CONFIG.GCAL_ID_FAMILIE};
   const calId = editCalId||calIds[calKey];
   const event = {summary:title};
   if(time){
@@ -3636,6 +3669,166 @@ document.addEventListener('touchstart', (e) => {
 const upd=()=>{let n=0;strip.querySelectorAll('.kev').forEach(e=>{if(e.classList.contains('more')){const m=e.textContent.match(/\d+/);n+=m?+m[0]:0;}else n++;});
 sub.textContent=n?n+(n===1?' Termin':' Termine')+' geplant':'Keine Termine geplant';};
 new MutationObserver(upd).observe(strip,{childList:true,subtree:true});upd();})();
+</script>
+<script>
+// ── WARDROBE CORE (shared by the phone app and the wall dashboard) ──
+// Clothes live in the Google Sheet tab "Wardrobe" (row 1 = header):
+//   A id · B name · C category · D warmth 1-3 · E photo (small JPEG data URL) · F owner · G added
+// Planned outfits live in the tab "Outfits": A date (YYYY-MM-DD) · B item ids joined by "|" · C owner
+const WR_CATS = [
+  {k:'T-Shirt',slot:'top',ico:'👕'},{k:'Hemd',slot:'top',ico:'👔'},{k:'Pullover',slot:'top',ico:'🧶'},
+  {k:'Hoodie',slot:'top',ico:'🧥'},{k:'Top',slot:'top',ico:'🎽'},
+  {k:'Hose',slot:'bottom',ico:'👖'},{k:'Jeans',slot:'bottom',ico:'👖'},{k:'Shorts',slot:'bottom',ico:'🩳'},{k:'Rock',slot:'bottom',ico:'👗'},
+  {k:'Kleid',slot:'onepiece',ico:'👗'},
+  {k:'Jacke',slot:'outer',ico:'🧥'},{k:'Mantel',slot:'outer',ico:'🧥'},{k:'Blazer',slot:'outer',ico:'🥼'},
+  {k:'Sneaker',slot:'shoes',ico:'👟'},{k:'Schuhe',slot:'shoes',ico:'👞'},{k:'Stiefel',slot:'shoes',ico:'🥾'},
+  {k:'Mütze',slot:'acc',ico:'🧢'},{k:'Schal',slot:'acc',ico:'🧣'},{k:'Sonnenbrille',slot:'acc',ico:'🕶️'}
+];
+const WR_SLOT_ORDER = ['outer','top','onepiece','bottom','shoes','acc'];
+const WR_WARMTH = ['','Leicht','Mittel','Warm'];
+function wrCat(k){ return WR_CATS.find(c=>c.k===k) || {k:k||'Teil',slot:'acc',ico:'👚'}; }
+function wrEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function wrIsoDate(d){ const z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+
+function wrParseItems(rows){
+  // row = the item's row number in the sheet, so an edit can rewrite just that row
+  return (rows||[]).slice(1).map((r,i)=>({r,row:i+2})).filter(x=>x.r && x.r[0] && x.r[1]).map(({r,row})=>({
+    id:String(r[0]), name:r[1], cat:r[2]||'', warmth:Math.min(3,Math.max(1,parseInt(r[3],10)||2)),
+    photo:String(r[4]||'').startsWith('data:image')?r[4]:'', owner:r[5]||'', added:r[6]||'', row
+  }));
+}
+function wrParseOutfits(rows){
+  const m={};
+  (rows||[]).slice(1).forEach(r=>{ if(r && r[0] && r[1]) m[r[0]]=String(r[1]).split('|').filter(Boolean); });
+  return m;
+}
+
+// Small deterministic random, so a day's suggestion stays the same until you re-roll it
+function wrRng(seed){ let h=2166136261; for(const ch of String(seed)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
+  return ()=>{ h+=0x6D2B79F5; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+
+// weather: {max, min, rain (0-100), code (WMO)}
+function wrNeeds(w){
+  const avg = (w.max + w.min) / 2;
+  const warmth = avg >= 18 ? 1 : avg >= 9 ? 2 : 3;
+  return {
+    warmth,
+    shorts: w.max >= 23,
+    outer: w.max < 18 || w.rain >= 50,
+    outerWarm: w.max < 7,
+    boots: w.max < 4 || (w.rain >= 60 && w.max < 12),
+    cold: w.max < 5,
+    sunny: (w.code === 0 || w.code === 1) && w.max >= 18,
+    rain: w.rain >= 50
+  };
+}
+
+function wrSuggest(items, w, seed){
+  if(!items.length || !w) return {ids:[], notes:[]};
+  const need = wrNeeds(w), rnd = wrRng(seed);
+  const by = slot => items.filter(i=>wrCat(i.cat).slot===slot);
+  const pick = (list, score) => {
+    if(!list.length) return null;
+    const scored = list.map(i=>({i, s:score(i) + rnd()*0.9})).sort((a,b)=>a.s-b.s);
+    return scored[0].i;
+  };
+  const warmthGap = i => Math.abs(i.warmth - need.warmth);
+  const ids = [], notes = [];
+  // a dress now and then on warm days, if there is one
+  const dresses = by('onepiece');
+  const useDress = dresses.length && w.max >= 16 && rnd() < 0.35;
+  if(useDress){ ids.push(pick(dresses, warmthGap).id); }
+  else{
+    const top = pick(by('top'), warmthGap); if(top) ids.push(top.id);
+    const bottoms = by('bottom').filter(i => need.shorts ? true : i.cat!=='Shorts');
+    const bottom = pick(bottoms, i => (need.shorts ? (i.cat==='Shorts'||i.cat==='Rock' ? 0 : 1) : 0) + warmthGap(i)*0.5);
+    if(bottom) ids.push(bottom.id);
+  }
+  if(need.outer){
+    const outer = pick(by('outer'), i => Math.abs(i.warmth - (need.outerWarm ? 3 : 2)) + (need.outerWarm && i.cat==='Blazer' ? 2 : 0));
+    if(outer) ids.push(outer.id);
+  }
+  const shoes = pick(by('shoes'), i => need.boots ? (i.cat==='Stiefel'?0:2) : (i.cat==='Stiefel' && w.max>15 ? 2 : 0));
+  if(shoes) ids.push(shoes.id);
+  by('acc').forEach(i=>{
+    if(need.cold && (i.cat==='Mütze'||i.cat==='Schal')) ids.push(i.id);
+    if(need.sunny && i.cat==='Sonnenbrille') ids.push(i.id);
+  });
+  // keep only one of each accessory type
+  const seen = new Set();
+  const out = ids.filter(id=>{ const it=items.find(x=>x.id===id); const k=it.cat; if(wrCat(k).slot!=='acc') return true; if(seen.has(k)) return false; seen.add(k); return true; });
+  if(need.rain) notes.push('☔ Regen möglich – Schirm mitnehmen');
+  if(need.cold) notes.push('🥶 Kalt – warm anziehen');
+  if(!by('top').length && !dresses.length) notes.push('Noch keine Oberteile im Schrank');
+  return {ids:out, notes};
+}
+
+function wrSortIds(items, ids){
+  return ids.map(id=>items.find(i=>i.id===id)).filter(Boolean)
+    .sort((a,b)=>WR_SLOT_ORDER.indexOf(wrCat(a.cat).slot)-WR_SLOT_ORDER.indexOf(wrCat(b.cat).slot));
+}
+function wrThumb(item, cls){
+  return item.photo
+    ? `<div class="${cls}"><img src="${item.photo}" alt=""></div>`
+    : `<div class="${cls} noimg">${wrCat(item.cat).ico}</div>`;
+}
+const WR_WX = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
+function wrWeatherDays(d){
+  if(!d || !d.daily) return [];
+  return d.daily.time.map((t,i)=>({date:t, max:d.daily.temperature_2m_max[i], min:d.daily.temperature_2m_min[i],
+    rain:d.daily.precipitation_probability_max ? (d.daily.precipitation_probability_max[i]||0) : 0, code:d.daily.weathercode[i]}));
+}
+
+// ── OUTFIT HEUTE (read-only; clothes are added in the phone app under "Schrank") ──
+let wrItems=[], wrOutfits={}, wrWx=[], wrState='loading';
+async function loadOutfit(){
+  try{
+    const base=`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.SHEETS_ID}/values/`;
+    const [a,b]=await Promise.all([fetch(`${base}Wardrobe!A:G?key=${CONFIG.SHEETS_API_KEY}`).then(r=>r.json()),
+                                   fetch(`${base}Outfits!A:C?key=${CONFIG.SHEETS_API_KEY}`).then(r=>r.json())]);
+    wrItems = a.error ? [] : wrParseItems(a.values);
+    wrOutfits = b.error ? {} : wrParseOutfits(b.values);
+    wrState = a.error && a.error.code!==400 ? 'error' : 'ok';
+  }catch(e){ wrState='error'; }
+  if(!weatherData) await loadWeather();
+  wrWx = wrWeatherDays(weatherData);
+  renderOutfitCard();
+}
+function wrOutfitFor(iso){
+  const planned = wrOutfits[iso];
+  if(planned && planned.length) return {ids:planned.filter(id=>wrItems.some(i=>i.id===id)), notes:[], planned:true};
+  return {...wrSuggest(wrItems, wrWx.find(w=>w.date===iso), iso+':0'), planned:false};
+}
+function renderOutfitCard(){
+  const el=document.getElementById('outfit-body'); if(!el) return;
+  const iso=wrIsoDate(new Date()), w=wrWx.find(x=>x.date===iso);
+  const chip=document.getElementById('outfit-wx');
+  if(chip) chip.textContent = w ? `${WR_WX[w.code]||'🌡️'} ${Math.round(w.max)}° / ${Math.round(w.min)}°` : '';
+  if(wrState==='error'){ el.innerHTML='<div class="p2empty">Schrank nicht erreichbar</div>'; return; }
+  if(!wrItems.length){
+    el.innerHTML='<div class="p2empty-mid"><div class="otf-ico">👕</div><div class="p2sub" style="text-align:center;">Noch keine Kleider.<br>In der ALFIE-App unter <b>Schrank</b> fotografieren.</div></div>';
+    return;
+  }
+  const o=wrOutfitFor(iso), items=wrSortIds(wrItems,o.ids);
+  el.innerHTML = `<div class="otf-tag${o.planned?'':' sugg'}">${o.planned?'Geplant':'Vorschlag zum Wetter'}</div>
+    <div class="otf-grid${items.length>4?' many':''}">${items.slice(0,6).map(i=>`<div class="otf-it">${wrThumb(i,'otf-th')}<span>${wrEsc(i.name)}</span></div>`).join('')}</div>
+    ${o.notes.length?`<div class="otf-note">${o.notes.map(wrEsc).join('<br>')}</div>`:''}`;
+}
+function openOutfitPopup(){
+  const names=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  let html='';
+  for(let k=0;k<7;k++){
+    const d=new Date(); d.setDate(d.getDate()+k);
+    const iso=wrIsoDate(d), w=wrWx.find(x=>x.date===iso), o=wrOutfitFor(iso), items=wrSortIds(wrItems,o.ids);
+    html += `<div class="otf-day"><div class="otf-day-h"><b>${k===0?'Heute':k===1?'Morgen':names[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'}</b>
+      <span>${w?`${WR_WX[w.code]||''} ${Math.round(w.max)}° / ${Math.round(w.min)}°`:''}</span><em>${o.planned?'Geplant':'Vorschlag'}</em></div>
+      <div class="otf-day-row${o.planned?'':' sugg'}">${items.map(i=>`<div class="otf-mini" title="${wrEsc(i.name)}">${wrThumb(i,'otf-th sm')}<span>${wrEsc(i.name)}</span></div>`).join('')||'<span class="p2empty">Keine Teile</span>'}</div></div>`;
+  }
+  document.getElementById('p2pop-title').textContent='Outfits diese Woche';
+  document.getElementById('p2pop-body').innerHTML = wrItems.length ? html : '<div class="p2empty">Noch keine Kleider – füge sie in der ALFIE-App unter Schrank hinzu.</div>';
+  document.getElementById('p2-popup').classList.add('open');
+}
+loadOutfit(); setInterval(loadOutfit, 15*60*1000);
 </script>
 </body>
 </html>
